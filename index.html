@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087a45">
+<meta name="description" content="SURPRISE APPRECIATION 2026/2027 — A special initiative by Ogunlowo Sodiq.">
+<title>SURPRISE APPRECIATION 2026/2027</title>
+
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+<style>
+:root {
+  --green: #087a45;
+  --dark: #075c35;
+  --light: #eaf8ef;
+  --white: #ffffff;
+}
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4faf6;
+  color: #183328;
+}
+
+header {
+  background: var(--green);
+  color: white;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo { font-weight: bold; font-size: 17px; }
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 15px;
+  font-size: 14px;
+}
+
+.hero {
+  background: linear-gradient(135deg,#075c35,#13a05e);
+  color: white;
+  text-align: center;
+  padding: 75px 20px;
+}
+
+.hero h1 {
+  font-size: clamp(30px,6vw,48px);
+  margin: 0 0 15px;
+}
+
+.hero p {
+  max-width: 650px;
+  margin: auto;
+  line-height: 1.7;
+}
+
+.badge {
+  display: inline-block;
+  background: white;
+  color: var(--green);
+  padding: 9px 16px;
+  border-radius: 30px;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.button {
+  display: inline-block;
+  background: white;
+  color: var(--green);
+  padding: 14px 24px;
+  border-radius: 8px;
+  font-weight: bold;
+  text-decoration: none;
+  margin-top: 25px;
+}
+
+.container {
+  width: min(900px,92%);
+  margin: 35px auto;
+}
+
+.card {
+  background: white;
+  padding: 28px;
+  border-radius: 15px;
+  box-shadow: 0 5px 25px #1233;
+  margin-bottom: 25px;
+}
+
+h2 { color: var(--green); }
+
+p, li { line-height: 1.7; }
+
+form { display: grid; gap: 15px; }
+
+label {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cbd9d0;
+  border-radius: 7px;
+  margin-top: 7px;
+  font: inherit;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-weight: normal;
+}
+
+.check input {
+  width: auto;
+  margin-top: 4px;
+}
+
+.submit {
+  background: var(--green);
+  color: white;
+  border: 0;
+  padding: 15px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.submit:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.notice {
+  padding: 14px;
+  border-radius: 8px;
+  background: var(--light);
+  margin-top: 15px;
+  overflow-wrap: anywhere;
+}
+
+#result { display: none; }
+
+.code {
+  font-size: 18px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+  background: var(--light);
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.small {
+  font-size: 13px;
+  color: #61736a;
+}
+
+footer {
+  text-align: center;
+  background: #063d26;
+  color: white;
+  padding: 25px;
+}
+
+@media(max-width:600px) {
+  header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  nav a { margin: 0 7px; }
+
+  .card { padding: 20px; }
+
+  .cf-turnstile {
+    max-width: 100%;
+    overflow: hidden;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">💚 SURPRISE APPRECIATION</div>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#rules">Rules</a>
+    <a href="#register">Register</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <span class="badge">2026 / 2027</span>
+  <h1>SURPRISE APPRECIATION</h1>
+
+  <p>
+    This is my little way of saying THANK YOU for being part
+    of my journey. Your support, encouragement and kindness
+    mean more than words can express.
+  </p>
+
+  <a class="button" href="#register">Register Here</a>
+</section>
+
+<main class="container">
+
+<section class="card" id="about">
+  <h2>About This Project</h2>
+
+  <p>
+    Surprise Appreciation 2026/2027 is a personal initiative
+    created to celebrate friendship, kindness, support and
+    encouragement.
+  </p>
+
+  <p>
+    Organised by <strong>Ogunlowo Sodiq</strong>, a young
+    creative, writer and technology enthusiast who believes
+    in appreciating people and recognising the importance
+    of those who have been part of his journey.
+  </p>
+</section>
+
+<section class="card" id="rules">
+  <h2>Registration Rules</h2>
+
+  <ol>
+    <li>Registration is completely free.</li>
+    <li>Provide correct and accurate information.</li>
+    <li>Only one registration is allowed per phone number.</li>
+    <li>Choose the correct mobile network.</li>
+    <li>All registrations are subject to organiser approval.</li>
+    <li>Keep your confirmation code safe after registering.</li>
+    <li>Contact the organiser if you need to correct your details.</li>
+  </ol>
+
+  <div class="notice">
+    <strong>Registration Period</strong><br>
+    Opens: 10 December 2026, 10:00 AM WAT<br>
+    Closes: 25 December 2026, 11:59 PM WAT
+  </div>
+</section>
+
+<section class="card" id="register">
+  <h2>Participant Registration</h2>
+  <p>Complete the form below to register.</p>
+
+  <form id="registrationForm">
+
+    <label>
+      Full Name
+      <input name="full_name" required maxlength="100">
+    </label>
+
+    <label>
+      Phone Number
+      <input name="phone" type="tel"
+        placeholder="08012345678" required>
+    </label>
+
+    <label>
+      Network
+      <select name="network" required>
+        <option value="">Select network</option>
+        <option value="MTN">MTN</option>
+        <option value="Airtel">Airtel</option>
+        <option value="Glo">Glo</option>
+      </select>
+    </label>
+
+    <label>
+      School
+      <input name="school" required maxlength="120">
+    </label>
+
+    <label>
+      Class
+      <input name="class_name" required maxlength="50">
+    </label>
+
+    <label>
+      Email Address
+      <input name="email" type="email" required maxlength="254">
+    </label>
+
+    <label>
+      Goodwill Message
+      <textarea name="goodwill_message"
+        placeholder="Write a short goodwill message..."
+        required maxlength="1500"></textarea>
+    </label>
+
+    <label class="check">
+      <input type="checkbox" name="consent_given" required>
+      <span>
+        I have read the registration rules and agree to them.
+      </span>
+    </label>
+
+    <div
+      class="cf-turnstile"
+      data-sitekey="0x4AAAAAAGntSfKvoEInrhtw">
+    </div>
+
+    <button class="submit" id="submitButton" type="submit">
+      Submit Registration
+    </button>
+
+  </form>
+
+  <div id="message" class="notice" style="display:none"></div>
+
+  <div id="result" class="card">
+    <h2>🎉 Registration Successful!</h2>
+
+    <p id="successName"></p>
+
+    <p>Your confirmation code is:</p>
+
+    <div class="code" id="confirmationCode"></div>
+
+    <button class="submit" type="button" onclick="copyCode()">
+      Copy Confirmation Code
+    </button>
+
+    <p>
+      Your registration is awaiting approval by the organiser.
+    </p>
+
+    <p class="small">
+      Please save your confirmation code safely.
+    </p>
+  </div>
+
+</section>
+
+<section class="card">
+  <h2>Thank You 💚</h2>
+
+  <p>
+    Thank you for being part of this journey.
+    Your kindness and support are truly appreciated.
+  </p>
+
+  <strong>Organised by Ogunlowo Sodiq</strong>
+</section>
+
+</main>
+
+<footer>
+  <strong>SURPRISE APPRECIATION 2026/2027</strong>
+
+  <p>
+    Celebrating kindness. Appreciating people. Sharing gratitude.
+  </p>
+
+  <p>© 2026/2027 Ogunlowo Sodiq. All rights reserved.</p>
+</footer>
+
+<script>
+const SUPABASE_URL =
+  "https://khdbrmobwzwpqzxhcmkk.supabase.co";
+
+const REGISTRATION_FUNCTION =
+  "/functions/v1/register-participant-v2";
+
+const form = document.getElementById("registrationForm");
+const message = document.getElementById("message");
+const button = document.getElementById("submitButton");
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  message.style.display = "block";
+  message.textContent = "Submitting your registration...";
+  button.disabled = true;
+
+  try {
+    const data = new FormData(form);
+
+    const turnstileToken =
+      form.querySelector('[name="cf-turnstile-response"]')?.value;
+
+    if (!turnstileToken) {
+      throw new Error("Please complete the security verification.");
+    }
+
+    const payload = {
+      full_name: data.get("full_name"),
+      phone: data.get("phone"),
+      network: data.get("network"),
+      school: data.get("school"),
+      class_name: data.get("class_name"),
+      email: data.get("email"),
+      goodwill_message: data.get("goodwill_message"),
+      consent_given: data.get("consent_given") === "on",
+      turnstile_token: turnstileToken
+    };
+
+    const response = await fetch(
+      SUPABASE_URL + REGISTRATION_FUNCTION,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.error || "Registration failed. Please try again."
+      );
+    }
+
+    form.style.display = "none";
+    message.style.display = "none";
+
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("successName").textContent =
+      "Thank you, " + result.participant.full_name + "!";
+
+    document.getElementById("confirmationCode").textContent =
+      result.confirmation_code;
+
+    document.getElementById("result").scrollIntoView({
+      behavior: "smooth"
+    });
+
+  } catch (error) {
+    message.textContent = error.message;
+
+    if (window.turnstile) {
+      window.turnstile.reset();
+    }
+
+  } finally {
+    button.disabled = false;
+  }
+});
+
+function copyCode() {
+  const code =
+    document.getElementById("confirmationCode").textContent;
+
+  navigator.clipboard.writeText(code)
+    .then(() => alert("Confirmation code copied!"))
+    .catch(() => alert("Please select and copy your confirmation code."));
+}
+</script>
+
+</body>
+</html>
