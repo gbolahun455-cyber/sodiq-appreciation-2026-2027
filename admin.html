@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#087a45">
+<title>Admin Dashboard | Surprise Appreciation</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f7f3;color:#183328}
+header{background:#075c35;color:white;padding:20px}
+header h2{margin:0}
+.container{width:min(1000px,94%);margin:25px auto}
+.card{background:white;padding:22px;border-radius:13px;margin-bottom:20px;box-shadow:0 3px 15px #0001}
+h2,h3{color:#087a45}
+input{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #ccd8d0;border-radius:7px;font-size:15px}
+button{background:#087a45;color:white;border:0;border-radius:7px;padding:12px 17px;cursor:pointer;font-weight:bold}
+button:disabled{opacity:.5}
+.logout{background:#a52a2a;float:right}
+.message{padding:12px;background:#eaf8ef;border-radius:7px;margin:12px 0;display:none;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;min-width:700px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid #e2e9e4;font-size:13px}
+th{background:#eaf8ef;color:#075c35}
+.table-wrap{overflow-x:auto}
+.actions{display:flex;gap:7px}
+.reject{background:#a52a2a}
+#dashboard{display:none}
+#login{max-width:420px;margin:60px auto}
+.small{font-size:13px;color:#65756c}
+.notice{padding:12px;background:#eaf8ef;border-radius:7px;margin:12px 0}
+</style>
+</head>
+
+<body>
+
+<header>
+  <button class="logout" id="logoutButton" style="display:none">Log out</button>
+  <h2>SURPRISE APPRECIATION</h2>
+  <p>2026/2027 Admin Dashboard</p>
+</header>
+
+<main class="container">
+
+<section class="card" id="login">
+  <h2>Admin Login</h2>
+  <p>Sign in with your authorised administrator account.</p>
+
+  <form id="loginForm">
+    <label>Email Address</label>
+    <input type="email" id="email" required>
+
+    <label>Password</label>
+    <input type="password" id="password" required>
+
+    <button type="submit" id="loginButton">Sign In</button>
+  </form>
+
+  <div class="message" id="loginMessage"></div>
+</section>
+
+<section id="dashboard">
+
+  <div class="card">
+    <h2>Welcome, Administrator</h2>
+    <p>Manage participant registrations and appreciation activities.</p>
+    <button onclick="loadParticipants()">Refresh Participants</button>
+    <div class="message" id="dashboardMessage"></div>
+  </div>
+
+  <div class="card">
+    <h3>Registration Management</h3>
+    <p id="registrationStatus">Loading registration status...</p>
+    <button onclick="loadRegistrationStatus()">Refresh Status</button>
+    <button onclick="closeRegistration()" style="background:#a52a2a">
+      Close Registration
+    </button>
+    <p class="small">Registration closes for new submissions through the v2 endpoint.</p>
+  </div>
+
+  <div class="card">
+    <h3>Participant Registrations</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Network</th>
+            <th>School</th>
+            <th>Class</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="participantsBody">
+          <tr><td colspan="7">Sign in to load participants.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Admin Notifications</h3>
+    <button onclick="loadNotifications()">Refresh Notifications</button>
+    <div id="notifications"></div>
+  </div>
+
+</section>
+</main>
+
+<script>
+const SUPABASE_URL =
+  "https://khdbrmobwzwpqzxhcmkk.supabase.co";
+
+const SUPABASE_ANON_KEY =
+  "sb_publishable_BEq6z744xNKM0kd37D6yzg_T6wOw2v8";
+
+const client = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+const loginForm = document.getElementById("loginForm");
+const loginMessage = document.getElementById("loginMessage");
+const dashboardMessage = document.getElementById("dashboardMessage");
+
+function showMessage(element, text) {
+  element.style.display = "block";
+  element.textContent = text;
+}
+
+async function callFunction(name, body) {
+  const { data, error } = await client.functions.invoke(name, { body });
+
+  if (error) throw error;
+  if (data?.error) throw new Error(data.error);
+
+  return data;
+}
+
+loginForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("loginButton");
+  button.disabled = true;
+
+  try {
+    const { data, error } = await client.auth.signInWithPassword({
+      email: document.getElementById("email").value.trim(),
+      password: document.getElementById("password").value
+    });
+
+    if (error) throw error;
+
+    if (data.user?.app_metadata?.role !== "admin") {
+      await client.auth.signOut();
+      throw new Error("This account does not have administrator access.");
+    }
+
+    await showDashboard();
+
+  } catch (error) {
+    showMessage(loginMessage, error.message || "Login failed.");
+  } finally {
+    button.disabled = false;
+  }
+});
+
+async function showDashboard() {
+  document.getElementById("login").style.display = "none";
+  document.getElementById("dashboard").style.display = "block";
+  document.getElementById("logoutButton").style.display = "block";
+
+  await loadParticipants();
+  await loadRegistrationStatus();
+  await loadNotifications();
+}
+
+async function checkSession() {
+  const { data } = await client.auth.getSession();
+
+  if (data.session) {
+    if (data.session.user?.app_metadata?.role === "admin") {
+      await showDashboard();
+    } else {
+      await client.auth.signOut();
+    }
+  }
+}
+
+document.getElementById("logoutButton").addEventListener("click", async () => {
+  await client.auth.signOut();
+  location.reload();
+});
+
+async function loadParticipants() {
+  const body = document.getElementById("participantsBody");
+  body.innerHTML = "<tr><td colspan='7'>Loading...</td></tr>";
+
+  try {
+    const result = await callFunction("admin-manager", {
+      action: "list_participants"
+    });
+
+    const participants =
+      Array.isArray(result.participants) ? result.participants : [];
+
+    if (!participants.length) {
+      body.innerHTML = "<tr><td colspan='7'>No participants found.</td></tr>";
+      return;
+    }
+
+    body.innerHTML = "";
+
+    participants.forEach(person => {
+      const row = document.createElement("tr");
+
+      [
+        person.full_name,
+        person.phone,
+        person.network,
+        person.school,
+        person.class_name,
+        person.status
+      ].forEach(value => {
+        const cell = document.createElement("td");
+        cell.textContent = value ?? "";
+        row.appendChild(cell);
+      });
+
+      const actions = document.createElement("td");
+      const wrapper = document.createElement("div");
+      wrapper.className = "actions";
+
+      if (person.status === "pending") {
+        const approve = document.createElement("button");
+        approve.textContent = "Approve";
+        approve.onclick = () =>
+          updateParticipant("approve_participant", person.id);
+
+        const reject = document.createElement("button");
+        reject.textContent = "Reject";
+        reject.className = "reject";
+        reject.onclick = () =>
+          updateParticipant("reject_participant", person.id);
+
+        wrapper.append(approve, reject);
+      } else {
+        wrapper.textContent = "No actions";
+      }
+
+      actions.appendChild(wrapper);
+      row.appendChild(actions);
+      body.appendChild(row);
+    });
+
+  } catch (error) {
+    body.innerHTML =
+      "<tr><td colspan='7'>Could not load participants.</td></tr>";
+    showMessage(dashboardMessage, error.message);
+  }
+}
+
+async function updateParticipant(action, participantId) {
+  if (!confirm("Are you sure you want to update this participant?")) return;
+
+  try {
+    await callFunction("admin-manager", {
+      action,
+      participant_id: participantId
+    });
+
+    showMessage(dashboardMessage, "Participant updated.");
+    await loadParticipants();
+
+  } catch (error) {
+    showMessage(dashboardMessage, error.message);
+  }
+}
+
+async function loadRegistrationStatus() {
+  const output = document.getElementById("registrationStatus");
+  output.textContent = "Loading...";
+
+  try {
+    const result = await callFunction("registration-control", {
+      action: "get_status"
+    });
+
+    const settings = result.settings;
+
+    output.textContent =
+      "Opens: " + new Date(settings.opens_at).toLocaleString() +
+      " | Closes: " + new Date(settings.closes_at).toLocaleString() +
+      " | Manually closed: " +
+      (settings.manually_closed ? "Yes" : "No");
+
+  } catch (error) {
+    output.textContent = "Could not load registration settings.";
+    showMessage(dashboardMessage, error.message);
+  }
+}
+
+async function closeRegistration() {
+  if (!confirm("Close registration now?")) return;
+
+  try {
+    await callFunction("registration-control", {
+      action: "close_registration"
+    });
+
+    showMessage(dashboardMessage, "Registration marked as closed.");
+    await loadRegistrationStatus();
+
+  } catch (error) {
+    showMessage(dashboardMessage, error.message);
+  }
+}
+
+async function loadNotifications() {
+  const output = document.getElementById("notifications");
+  output.textContent = "Loading notifications...";
+
+  try {
+    const result = await callFunction("notification-manager", {
+      action: "list_notifications"
+    });
+
+    const items = result.notifications || [];
+    output.innerHTML = "";
+
+    if (!items.length) {
+      output.textContent = "No notifications yet.";
+      return;
+    }
+
+    items.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "notice";
+
+      const title = document.createElement("strong");
+      title.textContent = item.title;
+
+      const text = document.createElement("p");
+      text.textContent = item.message;
+
+      const date = document.createElement("small");
+      date.textContent = new Date(item.created_at).toLocaleString();
+
+      card.append(title, text, date);
+      output.appendChild(card);
+    });
+
+  } catch (error) {
+    output.textContent = "Could not load notifications.";
+    showMessage(dashboardMessage, error.message);
+  }
+}
+
+checkSession();
+</script>
+
+</body>
+</html>
