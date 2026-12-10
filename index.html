@@ -11,234 +11,198 @@
 
 <style>
 :root {
-  --green: #087a45;
-  --dark: #075c35;
-  --light: #eaf8ef;
-  --white: #ffffff;
+  --green:#087a45;
+  --dark:#075c35;
+  --light:#eaf8ef;
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f4faf6;
-  color: #183328;
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f4faf6;
+  color:#183328;
 }
-
 header {
-  background: var(--green);
-  color: white;
-  padding: 18px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
+  background:var(--green);
+  color:white;
+  padding:18px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
 }
-
-.logo { font-weight: bold; font-size: 17px; }
-
+.logo { font-weight:bold; font-size:17px; }
 nav a {
-  color: white;
-  text-decoration: none;
-  margin-left: 15px;
-  font-size: 14px;
+  color:white;
+  text-decoration:none;
+  margin-left:15px;
+  font-size:14px;
 }
-
 .hero {
-  background: linear-gradient(135deg,#075c35,#13a05e);
-  color: white;
-  text-align: center;
-  padding: 75px 20px;
+  background:linear-gradient(135deg,#075c35,#13a05e);
+  color:white;
+  text-align:center;
+  padding:75px 20px;
 }
-
 .hero h1 {
-  font-size: clamp(30px,6vw,48px);
-  margin: 0 0 15px;
+  font-size:clamp(30px,6vw,48px);
+  margin:0 0 15px;
 }
-
 .hero p {
-  max-width: 650px;
-  margin: auto;
-  line-height: 1.7;
+  max-width:650px;
+  margin:auto;
+  line-height:1.7;
 }
-
 .badge {
-  display: inline-block;
-  background: white;
-  color: var(--green);
-  padding: 9px 16px;
-  border-radius: 30px;
-  margin-bottom: 20px;
-  font-weight: bold;
+  display:inline-block;
+  background:white;
+  color:var(--green);
+  padding:9px 16px;
+  border-radius:30px;
+  margin-bottom:20px;
+  font-weight:bold;
 }
-
 .button {
-  display: inline-block;
-  background: white;
-  color: var(--green);
-  padding: 14px 24px;
-  border-radius: 8px;
-  font-weight: bold;
-  text-decoration: none;
-  margin-top: 25px;
+  display:inline-block;
+  background:white;
+  color:var(--green);
+  padding:14px 24px;
+  border-radius:8px;
+  font-weight:bold;
+  text-decoration:none;
+  margin-top:25px;
 }
-
 .container {
-  width: min(900px,92%);
-  margin: 35px auto;
+  width:min(900px,92%);
+  margin:35px auto;
 }
-
 .card {
-  background: white;
-  padding: 28px;
-  border-radius: 15px;
-  box-shadow: 0 5px 25px #1233;
-  margin-bottom: 25px;
+  background:white;
+  padding:28px;
+  border-radius:15px;
+  box-shadow:0 5px 25px #1233;
+  margin-bottom:25px;
 }
-
-h2 { color: var(--green); }
-p, li { line-height: 1.7; }
-form { display: grid; gap: 15px; }
-
+h2 { color:var(--green); }
+p,li { line-height:1.7; }
+form { display:grid; gap:15px; }
 label {
-  font-weight: bold;
-  font-size: 14px;
+  font-weight:bold;
+  font-size:14px;
 }
-
-input, select, textarea {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #cbd9d0;
-  border-radius: 7px;
-  margin-top: 7px;
-  font: inherit;
+input,select,textarea {
+  width:100%;
+  padding:13px;
+  border:1px solid #cbd9d0;
+  border-radius:7px;
+  margin-top:7px;
+  font:inherit;
 }
-
 textarea {
-  min-height: 110px;
-  resize: vertical;
+  min-height:110px;
+  resize:vertical;
 }
-
 .check {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  font-weight: normal;
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  font-weight:normal;
 }
-
 .check input {
-  width: auto;
-  margin-top: 4px;
+  width:auto;
+  margin-top:4px;
 }
-
 .submit {
-  background: var(--green);
-  color: white;
-  border: 0;
-  padding: 15px;
-  border-radius: 8px;
-  font-weight: bold;
-  font-size: 16px;
-  cursor: pointer;
+  background:var(--green);
+  color:white;
+  border:0;
+  padding:15px;
+  border-radius:8px;
+  font-weight:bold;
+  font-size:16px;
+  cursor:pointer;
 }
-
 .submit:disabled {
-  opacity: .6;
-  cursor: wait;
+  opacity:.6;
+  cursor:wait;
 }
-
 .notice {
-  padding: 14px;
-  border-radius: 8px;
-  background: var(--light);
-  margin-top: 15px;
-  overflow-wrap: anywhere;
+  padding:14px;
+  border-radius:8px;
+  background:var(--light);
+  margin-top:15px;
+  overflow-wrap:anywhere;
 }
-
-#result { display: none; }
-
 .code {
-  font-size: 18px;
-  font-weight: bold;
-  overflow-wrap: anywhere;
-  background: var(--light);
-  padding: 15px;
-  border-radius: 8px;
+  font-size:18px;
+  font-weight:bold;
+  overflow-wrap:anywhere;
+  background:var(--light);
+  padding:15px;
+  border-radius:8px;
 }
-
 .small {
-  font-size: 13px;
-  color: #61736a;
+  font-size:13px;
+  color:#61736a;
 }
-
 .quiz-question {
-  padding: 18px;
-  border: 1px solid #dcebe1;
-  border-radius: 10px;
-  margin: 18px 0;
+  padding:18px;
+  border:1px solid #dcebe1;
+  border-radius:10px;
+  margin:18px 0;
 }
-
 .quiz-question h3 {
-  margin-top: 0;
-  color: var(--dark);
+  margin-top:0;
+  color:var(--dark);
 }
-
 .quiz-option {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  padding: 11px;
-  margin: 8px 0;
-  border: 1px solid #e1eae4;
-  border-radius: 8px;
-  font-weight: normal;
-  cursor: pointer;
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  padding:11px;
+  margin:8px 0;
+  border:1px solid #e1eae4;
+  border-radius:8px;
+  font-weight:normal;
+  cursor:pointer;
 }
-
 .quiz-option input {
-  width: auto;
-  margin: 3px 0 0;
+  width:auto;
+  margin:3px 0 0;
 }
-
 .confirmation-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 12px;
-  margin: 10px 0;
-  background: #f4faf6;
-  border-radius: 8px;
-  font-weight: normal;
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  padding:12px;
+  margin:10px 0;
+  background:#f4faf6;
+  border-radius:8px;
+  font-weight:normal;
 }
-
 .confirmation-item input {
-  width: auto;
-  margin-top: 4px;
+  width:auto;
+  margin-top:4px;
 }
-
-.hidden { display: none !important; }
-
+.hidden { display:none !important; }
 footer {
-  text-align: center;
-  background: #063d26;
-  color: white;
-  padding: 25px;
+  text-align:center;
+  background:#063d26;
+  color:white;
+  padding:25px;
 }
-
 @media(max-width:600px) {
   header {
-    flex-direction: column;
-    gap: 12px;
+    flex-direction:column;
+    gap:12px;
   }
-
-  nav a { margin: 0 7px; }
-  .card { padding: 20px; }
-
+  nav a { margin:0 7px; }
+  .card { padding:20px; }
   .cf-turnstile {
-    max-width: 100%;
-    overflow: hidden;
+    max-width:100%;
+    overflow:hidden;
   }
 }
 </style>
@@ -295,7 +259,6 @@ footer {
     <li>Keep your confirmation code safe after registering.</li>
     <li>Contact the organiser if you need to correct your details.</li>
   </ol>
-
   <div class="notice">
     <strong>Registration Period</strong><br>
     Opens: 10 December 2026, 10:00 AM WAT<br>
@@ -308,19 +271,15 @@ footer {
   <p>Complete the form below to register.</p>
 
   <form id="registrationForm">
-    <label>
-      Full Name
+    <label>Full Name
       <input name="full_name" required maxlength="100">
     </label>
 
-    <label>
-      Phone Number
-      <input name="phone" type="tel"
-        placeholder="08012345678" required>
+    <label>Phone Number
+      <input name="phone" type="tel" placeholder="08012345678" required>
     </label>
 
-    <label>
-      Network
+    <label>Network
       <select name="network" required>
         <option value="">Select network</option>
         <option value="MTN">MTN</option>
@@ -329,23 +288,19 @@ footer {
       </select>
     </label>
 
-    <label>
-      School
+    <label>School
       <input name="school" required maxlength="120">
     </label>
 
-    <label>
-      Class
+    <label>Class
       <input name="class_name" required maxlength="50">
     </label>
 
-    <label>
-      Email Address
+    <label>Email Address
       <input name="email" type="email" required maxlength="254">
     </label>
 
-    <label>
-      Goodwill Message
+    <label>Goodwill Message
       <textarea name="goodwill_message"
         placeholder="Write a short goodwill message..."
         required maxlength="1500"></textarea>
@@ -353,13 +308,10 @@ footer {
 
     <label class="check">
       <input type="checkbox" name="consent_given" required>
-      <span>
-        I have read the registration rules and agree to them.
-      </span>
+      <span>I have read the registration rules and agree to them.</span>
     </label>
 
-    <div
-      class="cf-turnstile"
+    <div class="cf-turnstile"
       data-sitekey="0x4AAAAAAGntSfKvoEInrhtw">
     </div>
 
@@ -375,20 +327,16 @@ footer {
     <p id="successName"></p>
     <p>Your confirmation code is:</p>
     <div class="code" id="confirmationCode"></div>
-
     <button class="submit" type="button" id="copyCodeButton">
       Copy Confirmation Code
     </button>
-
     <p>Your registration is awaiting approval by the organiser.</p>
     <p class="small">Please save your confirmation code safely.</p>
   </div>
 </section>
 
-<!-- QUIZ SECTION -->
 <section class="card" id="quiz">
   <h2>🎁 Appreciation Quiz</h2>
-
   <p>
     Registered participants can use their SAVC confirmation code
     to access the appreciation quiz.
@@ -396,17 +344,11 @@ footer {
 
   <div id="quizStart">
     <form id="verifyForm">
-      <label>
-        Enter Your SAVC Confirmation Code
-        <input
-          type="text"
-          id="savcInput"
+      <label>Enter Your SAVC Confirmation Code
+        <input type="text" id="savcInput"
           placeholder="SAVC-2027-..."
-          autocomplete="off"
-          required
-        >
+          autocomplete="off" required>
       </label>
-
       <button class="submit" id="verifyButton" type="submit">
         Verify My Code
       </button>
@@ -417,10 +359,8 @@ footer {
 
   <div id="quizArea" class="hidden">
     <h3 id="participantGreeting"></h3>
-
     <div class="notice">
-      Please read and confirm all six statements before answering
-      the quiz.
+      Please read and confirm all six statements before answering the quiz.
     </div>
 
     <div id="confirmationFields"></div>
@@ -432,7 +372,6 @@ footer {
 
     <form id="quizForm">
       <div id="questionsContainer"></div>
-
       <button class="submit" id="quizSubmitButton" type="submit">
         Submit My Quiz
       </button>
@@ -455,15 +394,16 @@ footer {
 
 <footer>
   <strong>SURPRISE APPRECIATION 2026/2027</strong>
-  <p>
-    Celebrating kindness. Appreciating people. Sharing gratitude.
-  </p>
+  <p>Celebrating kindness. Appreciating people. Sharing gratitude.</p>
   <p>© 2026/2027 Ogunlowo Sodiq. All rights reserved.</p>
 </footer>
 
 <script>
 const SUPABASE_URL =
   "https://khdbrmobwzwpqzxhcmkk.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_BEq6z744xNKM0kd37D6yzg_T6wOw2v8";
 
 const REGISTRATION_FUNCTION =
   "/functions/v1/register-participant-v2";
@@ -509,23 +449,24 @@ form.addEventListener("submit", async (event) => {
     const response = await fetch(
       SUPABASE_URL + REGISTRATION_FUNCTION,
       {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json",
+          "apikey":SUPABASE_PUBLISHABLE_KEY,
+          "Authorization":"Bearer " + SUPABASE_PUBLISHABLE_KEY
+        },
+        body:JSON.stringify(payload)
       }
     );
 
     const result = await response.json();
 
     if (!response.ok || !result.success) {
-      throw new Error(
-        result.error || "Registration failed. Please try again."
-      );
+      throw new Error(result.error || "Registration failed. Please try again.");
     }
 
     form.classList.add("hidden");
     message.classList.add("hidden");
-
     document.getElementById("result").classList.remove("hidden");
 
     document.getElementById("successName").textContent =
@@ -534,16 +475,12 @@ form.addEventListener("submit", async (event) => {
     document.getElementById("confirmationCode").textContent =
       result.confirmation_code;
 
-    document.getElementById("result").scrollIntoView({
-      behavior: "smooth"
-    });
+    document.getElementById("result").scrollIntoView({behavior:"smooth"});
 
-  } catch (error) {
+  } catch(error) {
     message.textContent = error.message;
 
-    if (window.turnstile) {
-      window.turnstile.reset();
-    }
+    if(window.turnstile) window.turnstile.reset();
 
   } finally {
     button.disabled = false;
@@ -551,8 +488,7 @@ form.addEventListener("submit", async (event) => {
 });
 
 document.getElementById("copyCodeButton").addEventListener("click", async () => {
-  const code =
-    document.getElementById("confirmationCode").textContent;
+  const code = document.getElementById("confirmationCode").textContent;
 
   try {
     await navigator.clipboard.writeText(code);
@@ -595,11 +531,13 @@ async function callQuizFunction(payload) {
   const response = await fetch(
     SUPABASE_URL + QUIZ_FUNCTION,
     {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "apikey":SUPABASE_PUBLISHABLE_KEY,
+        "Authorization":"Bearer " + SUPABASE_PUBLISHABLE_KEY
       },
-      body: JSON.stringify(payload)
+      body:JSON.stringify(payload)
     }
   );
 
@@ -632,14 +570,13 @@ verifyForm.addEventListener("submit", async (event) => {
 
   verifyButton.disabled = true;
   verifyButton.textContent = "Verifying...";
-
   quizArea.classList.add("hidden");
   quizResult.classList.add("hidden");
 
   try {
     const result = await callQuizFunction({
-      action: "verify_savc",
-      savc_code: code
+      action:"verify_savc",
+      savc_code:code
     });
 
     if (!result.questions || result.questions.length !== 10) {
@@ -664,9 +601,9 @@ verifyForm.addEventListener("submit", async (event) => {
     quizArea.classList.remove("hidden");
     quizMessage.classList.add("hidden");
 
-    quizArea.scrollIntoView({ behavior: "smooth" });
+    quizArea.scrollIntoView({behavior:"smooth"});
 
-  } catch (error) {
+  } catch(error) {
     showQuizMessage(error.message, true);
   } finally {
     verifyButton.disabled = false;
@@ -677,10 +614,12 @@ verifyForm.addEventListener("submit", async (event) => {
 function renderConfirmations(fields) {
   confirmationFields.innerHTML = "";
 
-  fields.forEach((statement, index) => {
-    const key = confirmationKeys[index];
+  if (fields.length !== 6) {
+    throw new Error("The six confirmation statements could not be loaded.");
+  }
 
-    if (!key) return;
+  fields.forEach((statement,index) => {
+    const key = confirmationKeys[index];
 
     const label = document.createElement("label");
     label.className = "confirmation-item";
@@ -697,16 +636,12 @@ function renderConfirmations(fields) {
     label.appendChild(text);
     confirmationFields.appendChild(label);
   });
-
-  if (fields.length !== 6) {
-    throw new Error("The six confirmation statements could not be loaded.");
-  }
 }
 
 function renderQuestions(questions) {
   questionsContainer.innerHTML = "";
 
-  questions.forEach((question, index) => {
+  questions.forEach((question,index) => {
     const box = document.createElement("div");
     box.className = "quiz-question";
 
@@ -723,7 +658,7 @@ function renderQuestions(questions) {
       throw new Error(`Question ${index + 1} has invalid options.`);
     }
 
-    question.options.forEach((option, optionIndex) => {
+    question.options.forEach((option,optionIndex) => {
       const label = document.createElement("label");
       label.className = "quiz-option";
 
@@ -783,7 +718,7 @@ document.getElementById("quizForm").addEventListener("submit", async (event) => 
       showQuizMessage(`Please answer question ${index + 1}.`, true);
       document.querySelector(
         `.quiz-question:nth-child(${index + 1})`
-      )?.scrollIntoView({ behavior: "smooth", block: "center" });
+      )?.scrollIntoView({behavior:"smooth",block:"center"});
       return;
     }
 
@@ -795,8 +730,8 @@ document.getElementById("quizForm").addEventListener("submit", async (event) => 
 
   try {
     const result = await callQuizFunction({
-      action: "submit_quiz",
-      savc_code: verifiedSavcCode,
+      action:"submit_quiz",
+      savc_code:verifiedSavcCode,
       confirmations,
       answers
     });
@@ -829,9 +764,9 @@ document.getElementById("quizForm").addEventListener("submit", async (event) => 
     }
 
     quizResult.innerHTML = output;
-    quizResult.scrollIntoView({ behavior: "smooth" });
+    quizResult.scrollIntoView({behavior:"smooth"});
 
-  } catch (error) {
+  } catch(error) {
     showQuizMessage(error.message, true);
   } finally {
     quizSubmitButton.disabled = false;
