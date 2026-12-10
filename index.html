@@ -259,6 +259,7 @@ footer {
     <li>Keep your confirmation code safe after registering.</li>
     <li>Contact the organiser if you need to correct your details.</li>
   </ol>
+
   <div class="notice">
     <strong>Registration Period</strong><br>
     Opens: 10 December 2026, 10:00 AM WAT<br>
@@ -271,12 +272,14 @@ footer {
   <p>Complete the form below to register.</p>
 
   <form id="registrationForm">
+
     <label>Full Name
       <input name="full_name" required maxlength="100">
     </label>
 
     <label>Phone Number
-      <input name="phone" type="tel" placeholder="08012345678" required>
+      <input name="phone" type="tel"
+        placeholder="08012345678" required>
     </label>
 
     <label>Network
@@ -327,9 +330,11 @@ footer {
     <p id="successName"></p>
     <p>Your confirmation code is:</p>
     <div class="code" id="confirmationCode"></div>
+
     <button class="submit" type="button" id="copyCodeButton">
       Copy Confirmation Code
     </button>
+
     <p>Your registration is awaiting approval by the organiser.</p>
     <p class="small">Please save your confirmation code safely.</p>
   </div>
@@ -349,6 +354,7 @@ footer {
           placeholder="SAVC-2027-..."
           autocomplete="off" required>
       </label>
+
       <button class="submit" id="verifyButton" type="submit">
         Verify My Code
       </button>
@@ -359,6 +365,7 @@ footer {
 
   <div id="quizArea" class="hidden">
     <h3 id="participantGreeting"></h3>
+
     <div class="notice">
       Please read and confirm all six statements before answering the quiz.
     </div>
@@ -366,12 +373,14 @@ footer {
     <div id="confirmationFields"></div>
 
     <h3>Answer all 10 questions</h3>
+
     <p class="small">
       Select one answer for each question. All questions are required.
     </p>
 
     <form id="quizForm">
       <div id="questionsContainer"></div>
+
       <button class="submit" id="quizSubmitButton" type="submit">
         Submit My Quiz
       </button>
@@ -462,11 +471,14 @@ form.addEventListener("submit", async (event) => {
     const result = await response.json();
 
     if (!response.ok || !result.success) {
-      throw new Error(result.error || "Registration failed. Please try again.");
+      throw new Error(
+        result.error || "Registration failed. Please try again."
+      );
     }
 
     form.classList.add("hidden");
     message.classList.add("hidden");
+
     document.getElementById("result").classList.remove("hidden");
 
     document.getElementById("successName").textContent =
@@ -475,12 +487,16 @@ form.addEventListener("submit", async (event) => {
     document.getElementById("confirmationCode").textContent =
       result.confirmation_code;
 
-    document.getElementById("result").scrollIntoView({behavior:"smooth"});
+    document.getElementById("result").scrollIntoView({
+      behavior:"smooth"
+    });
 
   } catch(error) {
     message.textContent = error.message;
 
-    if(window.turnstile) window.turnstile.reset();
+    if(window.turnstile) {
+      window.turnstile.reset();
+    }
 
   } finally {
     button.disabled = false;
@@ -551,25 +567,33 @@ async function callQuizFunction(payload) {
 
   if (!response.ok || result.success === false) {
     throw new Error(
-      result.error || result.message || "The request could not be completed."
+      result.error || result.message ||
+      "The request could not be completed."
     );
   }
 
   return result;
 }
 
+/* VERIFY SAVC CODE */
+
 verifyForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
-  const code = document.getElementById("savcInput").value.trim().toUpperCase();
+  const code = document.getElementById("savcInput")
+    .value.trim().toUpperCase();
 
   if (!/^SAVC-2027-[A-F0-9]{32}$/.test(code)) {
-    showQuizMessage("Please enter a valid SAVC confirmation code.", true);
+    showQuizMessage(
+      "Please enter a valid SAVC confirmation code.",
+      true
+    );
     return;
   }
 
   verifyButton.disabled = true;
   verifyButton.textContent = "Verifying...";
+
   quizArea.classList.add("hidden");
   quizResult.classList.add("hidden");
 
@@ -580,7 +604,9 @@ verifyForm.addEventListener("submit", async (event) => {
     });
 
     if (!result.questions || result.questions.length !== 10) {
-      throw new Error("The quiz questions could not be loaded correctly.");
+      throw new Error(
+        "The quiz questions could not be loaded correctly."
+      );
     }
 
     verifiedSavcCode = code;
@@ -594,7 +620,9 @@ verifyForm.addEventListener("submit", async (event) => {
     document.getElementById("participantGreeting").textContent =
       "Welcome, " + participantName + "!";
 
-    renderConfirmations(result.confirmation_fields || []);
+    /* CORRECTED RESPONSE PROPERTY */
+    renderConfirmations(result.confirmations || []);
+
     renderQuestions(quizQuestions);
 
     document.getElementById("quizStart").classList.add("hidden");
@@ -605,17 +633,22 @@ verifyForm.addEventListener("submit", async (event) => {
 
   } catch(error) {
     showQuizMessage(error.message, true);
+
   } finally {
     verifyButton.disabled = false;
     verifyButton.textContent = "Verify My Code";
   }
 });
 
+/* SIX CONFIRMATIONS */
+
 function renderConfirmations(fields) {
   confirmationFields.innerHTML = "";
 
-  if (fields.length !== 6) {
-    throw new Error("The six confirmation statements could not be loaded.");
+  if (!Array.isArray(fields) || fields.length !== 6) {
+    throw new Error(
+      "The six confirmation statements could not be loaded."
+    );
   }
 
   fields.forEach((statement,index) => {
@@ -634,9 +667,12 @@ function renderConfirmations(fields) {
 
     label.appendChild(checkbox);
     label.appendChild(text);
+
     confirmationFields.appendChild(label);
   });
 }
+
+/* RENDER QUESTIONS */
 
 function renderQuestions(questions) {
   questionsContainer.innerHTML = "";
@@ -654,8 +690,11 @@ function renderQuestions(questions) {
     box.appendChild(heading);
     box.appendChild(prompt);
 
-    if (!Array.isArray(question.options) || question.options.length < 2) {
-      throw new Error(`Question ${index + 1} has invalid options.`);
+    if (!Array.isArray(question.options) ||
+        question.options.length < 2) {
+      throw new Error(
+        `Question ${index + 1} has invalid options.`
+      );
     }
 
     question.options.forEach((option,optionIndex) => {
@@ -669,6 +708,7 @@ function renderQuestions(questions) {
       radio.required = true;
 
       const optionText = document.createElement("span");
+
       optionText.textContent =
         typeof option === "string"
           ? option
@@ -676,6 +716,7 @@ function renderQuestions(questions) {
 
       label.appendChild(radio);
       label.appendChild(optionText);
+
       box.appendChild(label);
     });
 
@@ -683,11 +724,16 @@ function renderQuestions(questions) {
   });
 }
 
+/* SUBMIT QUIZ */
+
 document.getElementById("quizForm").addEventListener("submit", async (event) => {
   event.preventDefault();
 
   if (!verifiedSavcCode || quizQuestions.length !== 10) {
-    showQuizMessage("Please verify your SAVC code first.", true);
+    showQuizMessage(
+      "Please verify your SAVC code first.",
+      true
+    );
     return;
   }
 
@@ -699,7 +745,11 @@ document.getElementById("quizForm").addEventListener("submit", async (event) => 
     );
 
     if (!checkbox || !checkbox.checked) {
-      showQuizMessage("Please confirm all six statements before submitting.", true);
+      showQuizMessage(
+        "Please confirm all six statements before submitting.",
+        true
+      );
+
       checkbox?.focus();
       return;
     }
@@ -715,10 +765,18 @@ document.getElementById("quizForm").addEventListener("submit", async (event) => 
     );
 
     if (!selected) {
-      showQuizMessage(`Please answer question ${index + 1}.`, true);
+      showQuizMessage(
+        `Please answer question ${index + 1}.`,
+        true
+      );
+
       document.querySelector(
         `.quiz-question:nth-child(${index + 1})`
-      )?.scrollIntoView({behavior:"smooth",block:"center"});
+      )?.scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+      });
+
       return;
     }
 
@@ -742,32 +800,58 @@ document.getElementById("quizForm").addEventListener("submit", async (event) => 
     const score = Number(result.score);
     const passed = result.passed === true;
 
-    let output = `
-      <h2>${passed ? "🎉 Quiz Passed!" : "Quiz Completed"}</h2>
-      <p>Your score: <strong>${score}/10</strong></p>
-      <p>${result.message || (passed
+    const heading = document.createElement("h2");
+    heading.textContent = passed
+      ? "🎉 Quiz Passed!"
+      : "Quiz Completed";
+
+    const scoreText = document.createElement("p");
+    scoreText.textContent =
+      `Your score: ${score}/10`;
+
+    const messageText = document.createElement("p");
+    messageText.textContent =
+      result.message ||
+      (passed
         ? "You have passed the appreciation quiz."
-        : "You did not reach the required pass mark.")}</p>
-    `;
+        : "You did not reach the required pass mark.");
+
+    quizResult.innerHTML = "";
+    quizResult.appendChild(heading);
+    quizResult.appendChild(scoreText);
+    quizResult.appendChild(messageText);
 
     if (result.gift_assigned && result.gift) {
-      output += `
-        <p><strong>Your gift has been scheduled.</strong></p>
-        <p>Gift: ${result.gift.amount || "2GB"}</p>
-        <p>Scheduled time: ${result.gift.scheduled_at || "To be confirmed"}</p>
-      `;
+      const giftHeading = document.createElement("p");
+      giftHeading.textContent =
+        "Your gift has been scheduled.";
+
+      const giftText = document.createElement("p");
+      giftText.textContent =
+        "Gift: " + (result.gift.amount || "2GB");
+
+      const timeText = document.createElement("p");
+      timeText.textContent =
+        "Scheduled time: " +
+        (result.gift.scheduled_at || "To be confirmed");
+
+      quizResult.appendChild(giftHeading);
+      quizResult.appendChild(giftText);
+      quizResult.appendChild(timeText);
+
     } else if (passed) {
-      output += `
-        <p>Your quiz result has been recorded. Passing the quiz does not
-        itself confirm gift approval or delivery.</p>
-      `;
+      const note = document.createElement("p");
+      note.textContent =
+        "Your quiz result has been recorded. Passing the quiz does not itself confirm gift approval or delivery.";
+
+      quizResult.appendChild(note);
     }
 
-    quizResult.innerHTML = output;
     quizResult.scrollIntoView({behavior:"smooth"});
 
   } catch(error) {
     showQuizMessage(error.message, true);
+
   } finally {
     quizSubmitButton.disabled = false;
     quizSubmitButton.textContent = "Submit My Quiz";
