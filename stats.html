@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Registration Statistics | SAVC 2026/2027</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f1f8f3;
+  color:#183b27;
+}
+header{
+  background:#087a3c;
+  color:white;
+  text-align:center;
+  padding:35px 15px;
+}
+header h1{margin:0;font-size:25px}
+header p{margin-bottom:0}
+.container{
+  max-width:850px;
+  margin:30px auto;
+  padding:15px;
+}
+.heading{text-align:center;margin-bottom:25px}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:18px;
+}
+.card{
+  background:white;
+  padding:28px 15px;
+  border-radius:16px;
+  text-align:center;
+  box-shadow:0 5px 18px #00000010;
+}
+.card h2{font-size:40px;color:#087a3c;margin:10px}
+.card p{font-weight:bold;margin:0}
+.status{
+  text-align:center;
+  margin:25px 0;
+  color:#477257;
+  font-size:14px;
+}
+button{
+  background:#087a3c;
+  color:white;
+  border:0;
+  padding:13px 25px;
+  border-radius:9px;
+  cursor:pointer;
+}
+.actions{text-align:center}
+footer{
+  text-align:center;
+  padding:25px;
+  color:#66816e;
+  font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>SURPRISE APPRECIATION</h1>
+  <p>2026/2027 • LIVE REGISTRATION STATISTICS</p>
+</header>
+
+<main class="container">
+
+  <div class="heading">
+    <h2>💚 Registration Update</h2>
+    <p>See the latest registration statistics.</p>
+  </div>
+
+  <section class="cards">
+
+    <div class="card">
+      <p>Total Registrations</p>
+      <h2 id="total">--</h2>
+    </div>
+
+    <div class="card">
+      <p>Approved Participants</p>
+      <h2 id="approved">--</h2>
+    </div>
+
+    <div class="card">
+      <p>Pending Registrations</p>
+      <h2 id="pending">--</h2>
+    </div>
+
+  </section>
+
+  <div class="status" id="status">
+    Connecting to registration statistics...
+  </div>
+
+  <div class="actions">
+    <button onclick="loadStats()">Refresh Statistics</button>
+  </div>
+
+</main>
+
+<footer>
+  Organised by Ogunlowo Sodiq<br>
+  SURPRISE APPRECIATION 2026/2027
+</footer>
+
+<script>
+const SUPABASE_URL = "https://khdbrmobwzwpqzxhcmkk.supabase.co";
+const SUPABASE_ANON_KEY = "PASTE_YOUR_EXISTING_PUBLIC_ANON_KEY_HERE";
+
+async function loadStats(){
+  const status = document.getElementById("status");
+
+  status.textContent = "Updating statistics...";
+
+  try{
+    const response = await fetch(
+      SUPABASE_URL + "/functions/v1/public-registration-stats",
+      {
+        method:"GET",
+        headers:{
+          "apikey":SUPABASE_ANON_KEY
+        }
+      }
+    );
+
+    const data = await response.json();
+
+    if(!response.ok){
+      throw new Error(data.error || "Unable to load statistics");
+    }
+
+    document.getElementById("total").textContent = data.total;
+    document.getElementById("approved").textContent = data.approved;
+    document.getElementById("pending").textContent = data.pending;
+
+    status.textContent = "Last updated: " + new Date().toLocaleTimeString();
+
+  }catch(error){
+    status.textContent = "Statistics are temporarily unavailable.";
+    console.error(error);
+  }
+}
+
+loadStats();
+setInterval(loadStats,30000);
+</script>
+
+</body>
+</html>
