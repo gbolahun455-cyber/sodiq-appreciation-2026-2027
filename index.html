@@ -10,232 +10,333 @@
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
 <style>
-:root {
+:root{
   --green:#087a45;
-  --dark:#075c35;
+  --dark:#06472b;
   --light:#eaf8ef;
+  --white:#fff;
+  --text:#183328;
+  --muted:#718078;
+  --shadow:0 12px 35px rgba(0,60,30,.10);
 }
-* {box-sizing:border-box}
-html {scroll-behavior:smooth}
-body {
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
   margin:0;
   font-family:Arial,sans-serif;
-  background:#f4faf6;
-  color:#183328;
+  background:#f3faf5;
+  color:var(--text);
 }
-header {
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+header{
   background:var(--green);
   color:white;
-  padding:18px 6%;
+  padding:17px 6%;
   display:flex;
-  justify-content:space-between;
   align-items:center;
-  flex-wrap:wrap;
-  gap:12px;
+  justify-content:space-between;
+  gap:15px;
 }
-.logo {font-weight:bold;font-size:17px}
-nav a {
-  color:white;
-  text-decoration:none;
-  margin-left:15px;
-  font-size:14px;
-}
-.hero {
-  background:linear-gradient(135deg,#075c35,#13a05e);
-  color:white;
-  text-align:center;
-  padding:75px 20px;
-}
-.hero h1 {
-  font-size:clamp(30px,6vw,48px);
-  margin:0 0 15px;
-}
-.hero p {
-  max-width:650px;
-  margin:auto;
-  line-height:1.7;
-}
-.badge {
-  display:inline-block;
-  background:white;
-  color:var(--green);
-  padding:9px 16px;
-  border-radius:30px;
-  margin-bottom:20px;
-  font-weight:bold;
-}
-.button {
-  display:inline-block;
-  background:white;
-  color:var(--green);
-  padding:14px 24px;
-  border-radius:8px;
-  font-weight:bold;
-  text-decoration:none;
-  margin-top:25px;
-}
-.container {
-  width:min(900px,92%);
-  margin:35px auto;
-}
-.card {
-  background:white;
-  padding:28px;
-  border-radius:15px;
-  box-shadow:0 5px 25px #1233;
-  margin-bottom:25px;
-}
-h2 {color:var(--green)}
-p,li {line-height:1.7}
-form {display:grid;gap:15px}
-label {
-  font-weight:bold;
-  font-size:14px;
-}
-input,select,textarea {
-  width:100%;
-  padding:13px;
-  border:1px solid #cbd9d0;
-  border-radius:7px;
-  margin-top:7px;
-  font:inherit;
-}
-textarea {
-  min-height:110px;
-  resize:vertical;
-}
-.check {
+.logo{font-weight:800;letter-spacing:.3px}
+.header-label{font-size:12px;opacity:.85}
+
+.screen{
+  min-height:calc(100vh - 65px);
   display:flex;
-  gap:10px;
+  align-items:center;
+  justify-content:center;
+  padding:35px 16px;
+}
+.welcome{
+  width:min(650px,100%);
+  text-align:center;
+  padding:45px 25px;
+  background:white;
+  border-radius:24px;
+  box-shadow:var(--shadow);
+  animation:rise .7s ease both;
+}
+.brand-mark{
+  width:75px;height:75px;
+  border-radius:24px;
+  display:grid;place-items:center;
+  margin:0 auto 22px;
+  color:white;
+  font-size:35px;
+  background:linear-gradient(135deg,#075c35,#16a765);
+  box-shadow:0 10px 25px #087a4530;
+}
+.welcome h1{
+  color:var(--dark);
+  font-size:clamp(27px,6vw,43px);
+  line-height:1.15;
+  margin:0 0 13px;
+}
+.welcome p{
+  line-height:1.8;
+  color:var(--muted);
+  max-width:480px;
+  margin:0 auto 27px;
+}
+.welcome-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:13px;
+  max-width:430px;
+  margin:auto;
+}
+.primary,.outline,.submit{
+  border:0;
+  border-radius:11px;
+  padding:15px 18px;
+  font-weight:bold;
+  transition:.2s;
+}
+.primary,.submit{
+  background:var(--green);
+  color:white;
+}
+.outline{
+  background:white;
+  border:1px solid #b9ddc7;
+  color:var(--green);
+}
+.primary:hover,.submit:hover,.outline:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 18px #087a4520;
+}
+.tagline{
+  margin-top:25px;
+  color:#8a9a91;
+  font-size:12px;
+}
+
+.panel{
+  width:min(540px,100%);
+  background:white;
+  border-radius:20px;
+  padding:27px;
+  box-shadow:var(--shadow);
+  animation:rise .4s ease both;
+}
+.panel h2{color:var(--dark);margin-top:0}
+.back{
+  background:none;border:0;
+  color:var(--green);
+  font-weight:bold;
+  padding:0 0 20px;
+}
+form{display:grid;gap:15px}
+label{font-size:14px;font-weight:bold}
+input,select,textarea{
+  width:100%;
+  display:block;
+  margin-top:7px;
+  padding:13px;
+  border:1px solid #cedbd2;
+  border-radius:9px;
+  background:white;
+  outline:none;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--green);
+  box-shadow:0 0 0 3px #087a4515;
+}
+textarea{min-height:105px;resize:vertical}
+.check{
+  display:flex;gap:10px;
   align-items:flex-start;
   font-weight:normal;
+  line-height:1.5;
 }
-.check input {
-  width:auto;
-  margin-top:4px;
-}
-.submit {
-  background:var(--green);
-  color:white;
-  border:0;
-  padding:15px;
-  border-radius:8px;
-  font-weight:bold;
-  font-size:16px;
-  cursor:pointer;
-}
-.submit:disabled {
-  opacity:.6;
-  cursor:wait;
-}
-.secondary {
-  background:#eaf8ef;
-  color:#075c35;
-  border:1px solid #b9ddc7;
-  padding:13px;
-  border-radius:8px;
-  font-weight:bold;
-  cursor:pointer;
-}
-.notice {
+.check input{width:auto;margin-top:3px}
+.submit:disabled{opacity:.6;cursor:wait}
+.notice{
+  background:var(--light);
   padding:14px;
-  border-radius:8px;
-  background:var(--light);
+  border-radius:9px;
   margin-top:15px;
+  line-height:1.6;
   overflow-wrap:anywhere;
 }
-.code {
-  font-size:18px;
+.error{background:#fdecec!important;color:#9c2020}
+.small{font-size:12px;color:var(--muted);line-height:1.6}
+.code{
+  padding:15px;
+  background:var(--light);
+  border-radius:10px;
+  font-size:17px;
   font-weight:bold;
   overflow-wrap:anywhere;
-  background:var(--light);
-  padding:15px;
-  border-radius:8px;
 }
-.small {
-  font-size:13px;
-  color:#61736a;
+.cf-turnstile{max-width:100%;overflow:hidden}
+
+.dashboard-wrap{
+  width:min(1100px,94%);
+  margin:30px auto 60px;
+  animation:rise .5s ease both;
 }
-.quiz-question {
-  padding:18px;
-  border:1px solid #dcebe1;
-  border-radius:10px;
+.dashboard-welcome{
+  padding:30px;
+  border-radius:20px;
+  color:white;
+  background:linear-gradient(130deg,#06472b,#0a9b59);
+  box-shadow:var(--shadow);
+}
+.dashboard-welcome h1{margin:0 0 8px}
+.dashboard-welcome p{line-height:1.6;opacity:.9}
+.dashboard-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin:22px 0;
+}
+.dash-button{
+  border:1px solid #e1eee5;
+  border-radius:15px;
+  background:white;
+  padding:23px 15px;
+  text-align:left;
+  color:var(--text);
+  box-shadow:0 5px 18px #1231;
+  transition:.25s;
+}
+.dash-button:hover{
+  transform:translateY(-5px);
+  border-color:#8bc6a2;
+}
+.dash-icon{
+  display:block;
+  font-size:27px;
+  margin-bottom:12px;
+}
+.dash-button strong{display:block;color:var(--dark)}
+.dash-button small{
+  display:block;
+  color:var(--muted);
+  margin-top:7px;
+  line-height:1.5;
+}
+.content-card{
+  background:white;
+  border-radius:16px;
+  padding:25px;
+  box-shadow:var(--shadow);
   margin:18px 0;
 }
-.quiz-question h3 {margin-top:0;color:var(--dark)}
-.quiz-option {
+.content-card h2{color:var(--green);margin-top:0}
+.content-card p,.content-card li{line-height:1.75}
+.status-row{
   display:flex;
-  gap:10px;
-  align-items:flex-start;
+  justify-content:space-between;
+  gap:15px;
+  padding:12px 0;
+  border-bottom:1px solid #edf2ee;
+}
+.status-row:last-child{border:0}
+.status-row span{color:var(--muted)}
+.status-row strong{text-align:right;overflow-wrap:anywhere}
+.pill{
+  display:inline-block;
+  background:var(--light);
+  color:var(--dark);
+  border-radius:30px;
+  padding:7px 12px;
+  font-size:12px;
+  font-weight:bold;
+}
+.logout{
+  background:#fff1f1;
+  color:#a32b2b;
+  border:1px solid #f2cccc;
+  border-radius:9px;
+  padding:11px 15px;
+  font-weight:bold;
+}
+.quiz-question{
+  padding:17px;
+  border:1px solid #dcebe1;
+  border-radius:11px;
+  margin:16px 0;
+}
+.quiz-question h3{color:var(--dark);margin-top:0}
+.quiz-option{
+  display:flex;gap:10px;
   padding:11px;
   margin:8px 0;
   border:1px solid #e1eae4;
   border-radius:8px;
   font-weight:normal;
-  cursor:pointer;
 }
-.quiz-option input {
-  width:auto;
-  margin:3px 0 0;
-}
-.confirmation-item {
-  display:flex;
-  align-items:flex-start;
-  gap:10px;
+.quiz-option input{width:auto;margin:3px 0 0}
+.confirmation-item{
+  display:flex;gap:10px;
   padding:12px;
-  margin:10px 0;
-  background:#f4faf6;
+  margin:9px 0;
   border-radius:8px;
+  background:#f4faf6;
   font-weight:normal;
+  line-height:1.5;
 }
-.confirmation-item input {
-  width:auto;
-  margin-top:4px;
-}
-.hidden {display:none!important}
-.status-card {
-  border:1px solid #dcebe1;
-  padding:17px;
-  border-radius:10px;
-  margin-top:15px;
-}
-.status-row {
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  padding:11px 0;
-  border-bottom:1px solid #edf2ee;
-}
-.status-row:last-child {border-bottom:0}
-.status-row span:first-child {color:#61736a}
-.status-row strong {text-align:right}
-.status-pill {
-  display:inline-block;
-  padding:7px 12px;
-  border-radius:20px;
-  background:#eaf8ef;
-  color:#075c35;
-  font-size:13px;
-  font-weight:bold;
-}
-footer {
-  text-align:center;
+.confirmation-item input{width:auto;margin-top:4px}
+footer{
   background:#063d26;
   color:white;
-  padding:25px;
+  text-align:center;
+  padding:25px 15px;
+  line-height:1.7;
 }
-@media(max-width:600px) {
-  header {
-    flex-direction:column;
-    gap:12px;
-  }
-  nav a {margin:0 7px}
-  .card {padding:20px}
-  .status-row {font-size:13px}
-  .cf-turnstile {
-    max-width:100%;
-    overflow:hidden;
-  }
+
+/* WHATSAPP SUPPORT */
+.support{
+  position:fixed;
+  z-index:1000;
+  right:18px;
+  bottom:18px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+  color:white;
+  background:#128c4b;
+  padding:11px 16px 11px 11px;
+  border-radius:50px;
+  box-shadow:0 7px 25px #0003;
+  animation:supportPulse 2.2s infinite;
+}
+.support-icon{
+  width:39px;height:39px;
+  border-radius:50%;
+  display:grid;place-items:center;
+  background:#fff;
+  color:#128c4b;
+  font-size:22px;
+}
+.support-text{font-size:12px;font-weight:bold}
+@keyframes supportPulse{
+  0%,100%{box-shadow:0 7px 25px #0003,0 0 0 0 #128c4b50}
+  50%{box-shadow:0 7px 25px #0003,0 0 0 9px #128c4b00}
+}
+@keyframes rise{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:760px){
+  .dashboard-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:480px){
+  .welcome{padding:35px 18px}
+  .welcome-actions{grid-template-columns:1fr}
+  .panel{padding:21px}
+  .dashboard-grid{gap:10px}
+  .dash-button{padding:17px 12px}
+  .support{right:12px;bottom:12px}
+  .support-text{font-size:11px}
+  .status-row{font-size:13px}
 }
 </style>
 </head>
@@ -244,286 +345,248 @@ footer {
 
 <header>
   <div class="logo">💚 SURPRISE APPRECIATION</div>
-  <nav>
-    <a href="#about">About</a>
-    <a href="#rules">Rules</a>
-    <a href="#participant">Participant</a>
-  </nav>
+  <div class="header-label">2026 / 2027</div>
 </header>
 
-<section class="hero">
-  <span class="badge">2026 / 2027</span>
-  <h1>SURPRISE APPRECIATION</h1>
-  <p>
-    This is my little way of saying THANK YOU for being part
-    of my journey. Your support, encouragement and kindness
-    mean more than words can express.
-  </p>
-  <a class="button" href="#participant">Continue Here</a>
-</section>
-
-<main class="container">
-
-<section class="card" id="about">
-  <h2>About This Project</h2>
-  <p>
-    Surprise Appreciation 2026/2027 is a personal initiative
-    created to celebrate friendship, kindness, support and
-    encouragement.
-  </p>
-  <p>
-    Organised by <strong>Ogunlowo Sodiq</strong>, a young
-    creative, writer and technology enthusiast who believes
-    in appreciating people and recognising the importance
-    of those who have been part of his journey.
-  </p>
-</section>
-
-<section class="card" id="rules">
-  <h2>Programme Rules</h2>
-  <ol>
-    <li>Registration is completely free.</li>
-    <li>Provide correct and accurate information.</li>
-    <li>Use your original SAVC code when returning.</li>
-    <li>Only one registration is allowed per participant.</li>
-    <li>Choose the correct mobile network.</li>
-    <li>All registrations are subject to organiser approval.</li>
-    <li>Keep your SAVC code safe.</li>
-    <li>Contact the organiser if you need to correct your details.</li>
-  </ol>
-
-  <div class="notice">
-    <strong>Registration Period</strong><br>
-    Opens: 10 December 2026, 10:00 AM WAT<br>
-    Closes: 25 December 2026, 11:59 PM WAT
-  </div>
-</section>
-
-<!-- PARTICIPANT ENTRY -->
-
-<section class="card" id="participant">
-  <h2>Participant Access</h2>
-
-  <p>
-    Already registered? Enter your SAVC confirmation code
-    to retrieve your personal information.
-  </p>
-
-  <form id="giftVerifyForm">
-    <label>Enter Your SAVC Code
-      <input
-        type="text"
-        id="giftSavcInput"
-        placeholder="SAVC-2027-..."
-        autocomplete="off"
-        required
-      >
-    </label>
-
-    <button class="submit" id="giftVerifyButton" type="submit">
-      Verify My SAVC
-    </button>
-  </form>
-
-  <div id="giftMessage" class="notice hidden" aria-live="polite"></div>
-
-  <div id="giftDetails" class="hidden">
-    <div class="status-card">
-      <h3>Welcome, <span id="giftName"></span>!</h3>
-
-      <div class="status-row">
-        <span>Network</span>
-        <strong id="giftNetwork">-</strong>
-      </div>
-
-      <div class="status-row">
-        <span>Qualification</span>
-        <strong id="giftQualification">-</strong>
-      </div>
-
-      <div class="status-row">
-        <span>Approval</span>
-        <strong id="giftApproval">-</strong>
-      </div>
-
-      <div class="status-row">
-        <span>Quiz Score</span>
-        <strong id="giftScore">-</strong>
-      </div>
-
-      <div class="status-row">
-        <span>Gift Amount</span>
-        <strong id="giftAmount">-</strong>
-      </div>
-
-      <div class="status-row">
-        <span>Gift Status</span>
-        <strong id="giftStatus">-</strong>
-      </div>
-
-      <div class="status-row">
-        <span>Scheduled Date</span>
-        <strong id="giftDate">-</strong>
-      </div>
-
-      <div class="status-row">
-        <span>Scheduled Time</span>
-        <strong id="giftTime">-</strong>
-      </div>
+<!-- WELCOME SCREEN -->
+<section id="welcomeScreen" class="screen">
+  <div class="welcome">
+    <div class="brand-mark">💚</div>
+    <h1>SURPRISE APPRECIATION</h1>
+    <p>
+      A special initiative celebrating friendship, kindness,
+      support and encouragement. Thank you for being part
+      of this journey.
+    </p>
+    <div class="welcome-actions">
+      <button class="primary" id="openRegister">REGISTER</button>
+      <button class="outline" id="openLogin">LOGIN</button>
     </div>
-
-    <div id="giftExplanation" class="notice"></div>
-  </div>
-
-  <hr style="border:0;border-top:1px solid #e1eae4;margin:25px 0">
-
-  <h3>New Participant?</h3>
-  <p>
-    If you have never registered for this programme,
-    you can complete a new registration below.
-  </p>
-
-  <button class="secondary" id="showRegistrationButton" type="button">
-    New Participant? Register Here
-  </button>
-</section>
-
-<!-- REGISTRATION -->
-
-<section class="card hidden" id="register">
-  <h2>New Participant Registration</h2>
-  <p>Complete the form below to register.</p>
-
-  <form id="registrationForm">
-
-    <label>Full Name
-      <input name="full_name" required maxlength="100">
-    </label>
-
-    <label>Phone Number
-      <input name="phone" type="tel"
-        placeholder="08012345678" required>
-    </label>
-
-    <label>Network
-      <select name="network" required>
-        <option value="">Select network</option>
-        <option value="MTN">MTN</option>
-        <option value="Airtel">Airtel</option>
-        <option value="Glo">Glo</option>
-      </select>
-    </label>
-
-    <label>School
-      <input name="school" required maxlength="120">
-    </label>
-
-    <label>Class
-      <input name="class_name" required maxlength="50">
-    </label>
-
-    <label>Email Address
-      <input name="email" type="email" required maxlength="254">
-    </label>
-
-    <label>Goodwill Message
-      <textarea name="goodwill_message"
-        placeholder="Write a short goodwill message..."
-        required maxlength="1500"></textarea>
-    </label>
-
-    <label class="check">
-      <input type="checkbox" name="consent_given" required>
-      <span>I have read the registration rules and agree to them.</span>
-    </label>
-
-    <div class="cf-turnstile"
-      data-sitekey="0x4AAAAAAGntSfKvoEInrhtw">
-    </div>
-
-    <button class="submit" id="submitButton" type="submit">
-      Submit Registration
-    </button>
-  </form>
-
-  <div id="message" class="notice hidden"></div>
-
-  <div id="result" class="card hidden">
-    <h2>🎉 Registration Successful!</h2>
-    <p id="successName"></p>
-    <p>Your confirmation code is:</p>
-    <div class="code" id="confirmationCode"></div>
-
-    <button class="submit" type="button" id="copyCodeButton">
-      Copy Confirmation Code
-    </button>
-
-    <p>Your registration is awaiting approval by the organiser.</p>
-    <p class="small">Please save your confirmation code safely.</p>
+    <div class="tagline">Organised by Ogunlowo Sodiq</div>
   </div>
 </section>
 
-<!-- QUIZ -->
-
-<section class="card" id="quiz">
-  <h2>🎁 Appreciation Quiz</h2>
-  <p>
-    Registered participants can use their SAVC confirmation code
-    to access the appreciation quiz.
-  </p>
-
-  <div id="quizStart">
-    <form id="verifyForm">
-      <label>Enter Your SAVC Confirmation Code
-        <input type="text" id="savcInput"
-          placeholder="SAVC-2027-..."
-          autocomplete="off" required>
-      </label>
-
-      <button class="submit" id="verifyButton" type="submit">
-        Verify My Code
-      </button>
-    </form>
-  </div>
-
-  <div id="quizMessage" class="notice hidden" aria-live="polite"></div>
-
-  <div id="quizArea" class="hidden">
-    <h3 id="participantGreeting"></h3>
-
-    <div class="notice">
-      Please read and confirm all six statements before answering the quiz.
-    </div>
-
-    <div id="confirmationFields"></div>
-
-    <h3>Answer all 10 questions</h3>
-
+<!-- REGISTRATION SCREEN -->
+<section id="registerScreen" class="screen hidden">
+  <div class="panel">
+    <button class="back" data-back>← Back</button>
+    <h2>New Participant Registration</h2>
     <p class="small">
-      Select one answer for each question. All questions are required.
+      Registration is free. Complete the form with accurate information.
     </p>
 
-    <form id="quizForm">
-      <div id="questionsContainer"></div>
+    <form id="registrationForm">
+      <label>Full Name
+        <input name="full_name" required maxlength="100">
+      </label>
 
-      <button class="submit" id="quizSubmitButton" type="submit">
-        Submit My Quiz
+      <label>Phone Number
+        <input name="phone" type="tel" placeholder="08012345678" required>
+      </label>
+
+      <label>Network
+        <select name="network" required>
+          <option value="">Select network</option>
+          <option value="MTN">MTN</option>
+          <option value="Airtel">Airtel</option>
+          <option value="Glo">Glo</option>
+        </select>
+      </label>
+
+      <label>School
+        <input name="school" required maxlength="120">
+      </label>
+
+      <label>Class
+        <input name="class_name" required maxlength="50">
+      </label>
+
+      <label>Email Address
+        <input name="email" type="email" required maxlength="254">
+      </label>
+
+      <label>Goodwill Message
+        <textarea name="goodwill_message"
+          placeholder="Write a short goodwill message..."
+          required maxlength="1500"></textarea>
+      </label>
+
+      <label class="check">
+        <input type="checkbox" name="consent_given" required>
+        <span>I have read the registration rules and agree to them.</span>
+      </label>
+
+      <div class="cf-turnstile"
+        data-sitekey="0x4AAAAAAGntSfKvoEInrhtw"></div>
+
+      <button class="submit" id="registerButton" type="submit">
+        Submit Registration
       </button>
     </form>
+
+    <div id="registerMessage" class="notice hidden" aria-live="polite"></div>
+
+    <div id="registrationResult" class="content-card hidden">
+      <h2>🎉 Registration Successful!</h2>
+      <p id="successName"></p>
+      <p>Your SAVC confirmation code:</p>
+      <div class="code" id="confirmationCode"></div>
+      <button class="submit" id="copyCode" type="button">Copy Code</button>
+      <p class="small">
+        Save this code safely. Your registration is awaiting organiser approval.
+      </p>
+    </div>
   </div>
-
-  <div id="quizResult" class="notice hidden" aria-live="polite"></div>
 </section>
 
-<section class="card">
-  <h2>Thank You 💚</h2>
-  <p>
-    Thank you for being part of this journey.
-    Your kindness and support are truly appreciated.
-  </p>
-  <strong>Organised by Ogunlowo Sodiq</strong>
+<!-- LOGIN SCREEN -->
+<section id="loginScreen" class="screen hidden">
+  <div class="panel">
+    <button class="back" data-back>← Back</button>
+    <h2>Participant Login</h2>
+    <p class="small">
+      Enter your SAVC confirmation code to retrieve your participant dashboard.
+    </p>
+    <form id="loginForm">
+      <label>SAVC Confirmation Code
+        <input id="loginCode" type="text"
+          placeholder="SAVC-2027-..." autocomplete="off" required>
+      </label>
+      <button class="submit" id="loginButton" type="submit">
+        Verify & Login
+      </button>
+    </form>
+    <div id="loginMessage" class="notice hidden" aria-live="polite"></div>
+  </div>
 </section>
 
+<!-- DASHBOARD -->
+<main id="dashboardScreen" class="dashboard-wrap hidden">
+  <section class="dashboard-welcome">
+    <span class="pill">PARTICIPANT DASHBOARD</span>
+    <h1>Welcome, <span id="dashboardName">Participant</span>!</h1>
+    <p>Your appreciation journey continues here. Choose a section below.</p>
+    <button class="logout" id="logoutButton">Log Out</button>
+  </section>
+
+  <section class="dashboard-grid">
+    <button class="dash-button" data-page="homePage">
+      <span class="dash-icon">🏠</span>
+      <strong>Home</strong>
+      <small>Programme overview</small>
+    </button>
+    <button class="dash-button" data-page="profilePage">
+      <span class="dash-icon">👤</span>
+      <strong>My Profile</strong>
+      <small>Participant information</small>
+    </button>
+    <button class="dash-button" data-page="rulesPage">
+      <span class="dash-icon">📋</span>
+      <strong>Programme Rules</strong>
+      <small>Read the guidelines</small>
+    </button>
+    <button class="dash-button" data-page="quizPage">
+      <span class="dash-icon">📝</span>
+      <strong>Appreciation Quiz</strong>
+      <small>Take your 10-question quiz</small>
+    </button>
+    <button class="dash-button" data-page="giftPage">
+      <span class="dash-icon">🎁</span>
+      <strong>My Gift</strong>
+      <small>View your gift information</small>
+    </button>
+    <button class="dash-button" data-page="aboutPage">
+      <span class="dash-icon">ℹ️</span>
+      <strong>About</strong>
+      <small>About this initiative</small>
+    </button>
+  </section>
+
+  <section id="homePage" class="content-card dashboard-page">
+    <h2>🏠 Programme Home</h2>
+    <p>
+      Surprise Appreciation 2026/2027 is a personal initiative
+      created to celebrate friendship, kindness, support and encouragement.
+    </p>
+    <p>Thank you for being part of this journey. Your support is appreciated.</p>
+  </section>
+
+  <section id="profilePage" class="content-card dashboard-page hidden">
+    <h2>👤 My Profile</h2>
+    <div class="status-row"><span>Full Name</span><strong id="profileName">-</strong></div>
+    <div class="status-row"><span>Network</span><strong id="profileNetwork">-</strong></div>
+    <div class="status-row"><span>Qualification</span><strong id="profileQualification">-</strong></div>
+    <div class="status-row"><span>Approval</span><strong id="profileApproval">-</strong></div>
+    <div class="status-row"><span>Quiz Score</span><strong id="profileScore">-</strong></div>
+  </section>
+
+  <section id="rulesPage" class="content-card dashboard-page hidden">
+    <h2>📋 Programme Rules</h2>
+    <ol>
+      <li>Registration is completely free.</li>
+      <li>Provide correct and accurate information.</li>
+      <li>Use your original SAVC code when returning.</li>
+      <li>Only one registration is allowed per participant.</li>
+      <li>Choose the correct mobile network.</li>
+      <li>All registrations are subject to organiser approval.</li>
+      <li>Keep your SAVC code safe.</li>
+      <li>Contact the organiser if you need to correct your details.</li>
+    </ol>
+    <div class="notice">
+      <strong>Registration Period</strong><br>
+      Opens: 10 December 2026, 10:00 AM WAT<br>
+      Closes: 25 December 2026, 11:59 PM WAT
+    </div>
+    <div class="notice">
+      <strong>Gift Distribution Period</strong><br>
+      26 December 2026, 5:00 PM WAT – 1 January 2027, 11:59 PM WAT.
+    </div>
+  </section>
+
+  <section id="quizPage" class="content-card dashboard-page hidden">
+    <h2>📝 Appreciation Quiz</h2>
+    <p>Confirm the six statements and answer all ten questions.</p>
+    <div id="quizMessage" class="notice hidden" aria-live="polite"></div>
+    <div id="quizArea" class="hidden">
+      <div class="notice">
+        Please read and confirm all six statements before answering.
+      </div>
+      <div id="confirmationFields"></div>
+      <h3>Answer all 10 questions</h3>
+      <form id="quizForm">
+        <div id="questionsContainer"></div>
+        <button class="submit" id="quizSubmitButton" type="submit">
+          Submit My Quiz
+        </button>
+      </form>
+    </div>
+    <div id="quizResult" class="notice hidden" aria-live="polite"></div>
+  </section>
+
+  <section id="giftPage" class="content-card dashboard-page hidden">
+    <h2>🎁 My Gift</h2>
+    <div id="giftDetails">
+      <div class="status-row"><span>Gift Amount</span><strong id="giftAmount">-</strong></div>
+      <div class="status-row"><span>Gift Status</span><strong id="giftStatus">-</strong></div>
+      <div class="status-row"><span>Scheduled Date</span><strong id="giftDate">-</strong></div>
+      <div class="status-row"><span>Scheduled Time</span><strong id="giftTime">-</strong></div>
+    </div>
+    <div id="giftExplanation" class="notice">
+      Your gift information will appear here after verification.
+    </div>
+  </section>
+
+  <section id="aboutPage" class="content-card dashboard-page hidden">
+    <h2>ℹ️ About This Project</h2>
+    <p>
+      Surprise Appreciation 2026/2027 celebrates friendship,
+      kindness, support and encouragement.
+    </p>
+    <p>
+      Organised by <strong>Ogunlowo Sodiq</strong>, a young creative,
+      writer and technology enthusiast.
+    </p>
+  </section>
 </main>
 
 <footer>
@@ -532,209 +595,102 @@ footer {
   <p>© 2026/2027 Ogunlowo Sodiq. All rights reserved.</p>
 </footer>
 
+<!-- WHATSAPP SUPPORT -->
+<a class="support"
+   href="https://wa.me/2348114095631"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Chat with customer support on WhatsApp">
+  <span class="support-icon">☏</span>
+  <span class="support-text">Need Help? Chat with Support</span>
+</a>
+
 <script>
-const SUPABASE_URL =
-  "https://khdbrmobwzwpqzxhcmkk.supabase.co";
+const SUPABASE_URL="https://khdbrmobwzwpqzxhcmkk.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_BEq6z744xNKM0kd37D6yzg_T6wOw2v8";
 
-const SUPABASE_PUBLISHABLE_KEY =
-  "sb_publishable_BEq6z744xNKM0kd37D6yzg_T6wOw2v8";
+const REGISTRATION_FUNCTION="/functions/v1/register-participant-v2";
+const QUIZ_FUNCTION="/functions/v1/participant-quiz";
+const GIFT_STATUS_FUNCTION="/functions/v1/participant-gift-status";
 
-const REGISTRATION_FUNCTION =
-  "/functions/v1/register-participant-v2";
-
-const QUIZ_FUNCTION =
-  "/functions/v1/participant-quiz";
-
-const GIFT_STATUS_FUNCTION =
-  "/functions/v1/participant-gift-status";
-
-const AUTH_HEADERS = {
+const AUTH_HEADERS={
   "Content-Type":"application/json",
   "apikey":SUPABASE_PUBLISHABLE_KEY,
-  "Authorization":"Bearer " + SUPABASE_PUBLISHABLE_KEY
+  "Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY
 };
 
-/* REGISTRATION TOGGLE */
+const screens=[
+  "welcomeScreen","registerScreen","loginScreen"
+];
 
-const registerSection = document.getElementById("register");
-
-document.getElementById("showRegistrationButton")
-.addEventListener("click", () => {
-  registerSection.classList.toggle("hidden");
-
-  document.getElementById("showRegistrationButton")
-    .textContent = registerSection.classList.contains("hidden")
-      ? "New Participant? Register Here"
-      : "Hide Registration Form";
-
-  if (!registerSection.classList.contains("hidden")) {
-    registerSection.scrollIntoView({behavior:"smooth"});
-  }
-});
-
-/* GIFT STATUS VERIFICATION */
-
-const giftVerifyForm = document.getElementById("giftVerifyForm");
-const giftVerifyButton = document.getElementById("giftVerifyButton");
-const giftMessage = document.getElementById("giftMessage");
-const giftDetails = document.getElementById("giftDetails");
-
-function showGiftMessage(text,isError=false) {
-  giftMessage.textContent = text;
-  giftMessage.classList.remove("hidden");
-  giftMessage.style.background =
-    isError ? "#fdecec" : "#eaf8ef";
+function showScreen(id){
+  screens.forEach(screen=>{
+    document.getElementById(screen).classList.add("hidden");
+  });
+  document.getElementById("dashboardScreen").classList.add("hidden");
+  document.getElementById(id).classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function formatWAT(dateValue, includeTime=false) {
-  const date = new Date(dateValue);
+document.getElementById("openRegister").onclick=()=>showScreen("registerScreen");
+document.getElementById("openLogin").onclick=()=>showScreen("loginScreen");
+document.querySelectorAll("[data-back]").forEach(button=>{
+  button.onclick=()=>showScreen("welcomeScreen");
+});
 
-  if (Number.isNaN(date.getTime())) {
-    return "Not available";
-  }
+function showMessage(element,text,isError=false){
+  element.textContent=text;
+  element.classList.remove("hidden","error");
+  if(isError)element.classList.add("error");
+}
 
-  return new Intl.DateTimeFormat("en-NG", {
+function formatWAT(value,includeTime=false){
+  if(!value)return "Not scheduled";
+  const date=new Date(value);
+  if(Number.isNaN(date.getTime()))return "Not available";
+  return new Intl.DateTimeFormat("en-NG",{
     timeZone:"Africa/Lagos",
-    dateStyle: includeTime ? undefined : "long",
-    timeStyle: includeTime ? "short" : undefined,
+    dateStyle:includeTime?undefined:"long",
+    timeStyle:includeTime?"short":undefined,
     hour12:true
   }).format(date);
 }
 
-giftVerifyForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-
-  const code = document.getElementById("giftSavcInput")
-    .value.trim().toUpperCase();
-
-  if (!/^SAVC-2027-[A-F0-9]{32}$/.test(code)) {
-    showGiftMessage("Please enter a valid SAVC code.",true);
-    return;
+async function postFunction(path,payload){
+  const response=await fetch(SUPABASE_URL+path,{
+    method:"POST",
+    headers:AUTH_HEADERS,
+    body:JSON.stringify(payload)
+  });
+  let result;
+  try{result=await response.json()}
+  catch{throw new Error("The server returned an invalid response.")}
+  if(!response.ok||result.success===false){
+    throw new Error(result.error||result.message||"Request failed.");
   }
-
-  giftVerifyButton.disabled = true;
-  giftVerifyButton.textContent = "Checking...";
-
-  giftDetails.classList.add("hidden");
-
-  try {
-    const response = await fetch(
-      SUPABASE_URL + GIFT_STATUS_FUNCTION,
-      {
-        method:"POST",
-        headers:AUTH_HEADERS,
-        body:JSON.stringify({
-          savc_code:code
-        })
-      }
-    );
-
-    let result;
-
-    try {
-      result = await response.json();
-    } catch {
-      throw new Error("The server returned an invalid response.");
-    }
-
-    if (!response.ok || !result.success) {
-      throw new Error(
-        result.error ||
-        result.message ||
-        "Unable to retrieve your gift information."
-      );
-    }
-
-    const participant = result.participant;
-    const gift = result.gift;
-
-    if (!participant || !gift) {
-      throw new Error("Participant or gift information is unavailable.");
-    }
-
-    document.getElementById("giftName").textContent =
-      participant.full_name || "Participant";
-
-    document.getElementById("giftNetwork").textContent =
-      participant.network || "Not available";
-
-    document.getElementById("giftQualification").textContent =
-      participant.qualification_status || "Not available";
-
-    document.getElementById("giftApproval").textContent =
-      participant.approval_status || "Not available";
-
-    document.getElementById("giftScore").textContent =
-      participant.quiz_score == null
-        ? "Not available"
-        : participant.quiz_score + "/10";
-
-    document.getElementById("giftAmount").textContent =
-      gift.amount || "Not available";
-
-    document.getElementById("giftStatus").textContent =
-      gift.status || "Not available";
-
-    document.getElementById("giftDate").textContent =
-      gift.scheduled_at
-        ? formatWAT(gift.scheduled_at)
-        : "Not scheduled";
-
-    document.getElementById("giftTime").textContent =
-      gift.scheduled_at
-        ? formatWAT(gift.scheduled_at,true)
-        : "Not scheduled";
-
-    const explanation = document.getElementById("giftExplanation");
-
-    explanation.textContent =
-      String(gift.status).toLowerCase() === "delivered"
-        ? "Your gift has been marked as delivered. Thank you for participating!"
-        : String(gift.status).toLowerCase() === "scheduled"
-          ? "Your 2GB gift is scheduled. Please note that scheduled does not mean delivered. Delivery will be confirmed separately."
-          : "Your gift information has been retrieved. Please contact the organiser if you need clarification.";
-
-    giftDetails.classList.remove("hidden");
-    giftMessage.classList.add("hidden");
-
-    giftDetails.scrollIntoView({behavior:"smooth"});
-
-    // Clear the SAVC input after successful verification.
-    document.getElementById("giftSavcInput").value = "";
-
-  } catch(error) {
-    showGiftMessage(error.message,true);
-
-  } finally {
-    giftVerifyButton.disabled = false;
-    giftVerifyButton.textContent = "Verify My SAVC";
-  }
-});
+  return result;
+}
 
 /* REGISTRATION */
+const registrationForm=document.getElementById("registrationForm");
+const registerButton=document.getElementById("registerButton");
+const registerMessage=document.getElementById("registerMessage");
 
-const form = document.getElementById("registrationForm");
-const message = document.getElementById("message");
-const button = document.getElementById("submitButton");
-
-form.addEventListener("submit", async (event) => {
+registrationForm.addEventListener("submit",async event=>{
   event.preventDefault();
+  registerButton.disabled=true;
+  registerButton.textContent="Submitting...";
+  showMessage(registerMessage,"Submitting your registration...");
 
-  message.classList.remove("hidden");
-  message.textContent = "Submitting your registration...";
-  button.disabled = true;
+  try{
+    const data=new FormData(registrationForm);
+    const token=registrationForm.querySelector(
+      '[name="cf-turnstile-response"]'
+    )?.value;
 
-  try {
-    const data = new FormData(form);
+    if(!token)throw new Error("Please complete the security verification.");
 
-    const turnstileToken =
-      form.querySelector('[name="cf-turnstile-response"]')?.value;
-
-    if (!turnstileToken) {
-      throw new Error("Please complete the security verification.");
-    }
-
-    const payload = {
+    const payload={
       full_name:data.get("full_name"),
       phone:data.get("phone"),
       network:data.get("network"),
@@ -742,82 +698,156 @@ form.addEventListener("submit", async (event) => {
       class_name:data.get("class_name"),
       email:data.get("email"),
       goodwill_message:data.get("goodwill_message"),
-      consent_given:data.get("consent_given") === "on",
-      turnstile_token:turnstileToken
+      consent_given:data.get("consent_given")==="on",
+      turnstile_token:token
     };
 
-    const response = await fetch(
-      SUPABASE_URL + REGISTRATION_FUNCTION,
-      {
-        method:"POST",
-        headers:AUTH_HEADERS,
-        body:JSON.stringify(payload)
-      }
-    );
+    const result=await postFunction(REGISTRATION_FUNCTION,payload);
 
-    const result = await response.json();
-
-    if (!response.ok || !result.success) {
-      throw new Error(
-        result.error || "Registration failed. Please try again."
-      );
-    }
-
-    form.classList.add("hidden");
-    message.classList.add("hidden");
-
-    document.getElementById("result").classList.remove("hidden");
-
-    document.getElementById("successName").textContent =
-      "Thank you, " + result.participant.full_name + "!";
-
-    document.getElementById("confirmationCode").textContent =
+    registrationForm.classList.add("hidden");
+    registerMessage.classList.add("hidden");
+    document.getElementById("registrationResult").classList.remove("hidden");
+    document.getElementById("successName").textContent=
+      "Thank you, "+result.participant.full_name+"!";
+    document.getElementById("confirmationCode").textContent=
       result.confirmation_code;
 
-    document.getElementById("result").scrollIntoView({
-      behavior:"smooth"
-    });
+  }catch(error){
+    showMessage(registerMessage,error.message,true);
+    if(window.turnstile)window.turnstile.reset();
+  }finally{
+    registerButton.disabled=false;
+    registerButton.textContent="Submit Registration";
+  }
+});
 
-  } catch(error) {
-    message.textContent = error.message;
+document.getElementById("copyCode").onclick=async()=>{
+  const code=document.getElementById("confirmationCode").textContent;
+  try{
+    await navigator.clipboard.writeText(code);
+    alert("SAVC code copied.");
+  }catch{
+    alert("Please select and copy your code.");
+  }
+};
 
-    if(window.turnstile) {
-      window.turnstile.reset();
+/* LOGIN USING EXISTING GIFT STATUS ENDPOINT */
+let currentSavcCode="";
+let currentParticipant=null;
+let currentGift=null;
+let quizQuestions=[];
+let quizLoaded=false;
+
+const loginForm=document.getElementById("loginForm");
+const loginButton=document.getElementById("loginButton");
+const loginMessage=document.getElementById("loginMessage");
+
+loginForm.addEventListener("submit",async event=>{
+  event.preventDefault();
+  const code=document.getElementById("loginCode").value.trim().toUpperCase();
+
+  if(!/^SAVC-2027-[A-F0-9]{32}$/.test(code)){
+    showMessage(loginMessage,"Please enter a valid SAVC code.",true);
+    return;
+  }
+
+  loginButton.disabled=true;
+  loginButton.textContent="Verifying...";
+
+  try{
+    const result=await postFunction(GIFT_STATUS_FUNCTION,{savc_code:code});
+
+    if(!result.participant){
+      throw new Error("Participant information was not returned.");
     }
 
-  } finally {
-    button.disabled = false;
+    currentSavcCode=code;
+    currentParticipant=result.participant;
+    currentGift=result.gift||null;
+
+    renderDashboard();
+    document.getElementById("loginCode").value="";
+    showDashboard();
+
+  }catch(error){
+    showMessage(loginMessage,error.message,true);
+  }finally{
+    loginButton.disabled=false;
+    loginButton.textContent="Verify & Login";
   }
 });
 
-document.getElementById("copyCodeButton")
-.addEventListener("click", async () => {
-  const code =
-    document.getElementById("confirmationCode").textContent;
+function renderDashboard(){
+  const p=currentParticipant;
+  document.getElementById("dashboardName").textContent=p.full_name||"Participant";
 
-  try {
-    await navigator.clipboard.writeText(code);
-    alert("Confirmation code copied!");
-  } catch {
-    alert("Please select and copy your confirmation code.");
+  document.getElementById("profileName").textContent=p.full_name||"-";
+  document.getElementById("profileNetwork").textContent=p.network||"-";
+  document.getElementById("profileQualification").textContent=p.qualification_status||"-";
+  document.getElementById("profileApproval").textContent=p.approval_status||"-";
+  document.getElementById("profileScore").textContent=
+    p.quiz_score==null?"Not available":p.quiz_score+"/10";
+
+  const gift=currentGift;
+  document.getElementById("giftAmount").textContent=gift?.amount||"Not assigned";
+  document.getElementById("giftStatus").textContent=gift?.status||"Not assigned";
+  document.getElementById("giftDate").textContent=
+    gift?.scheduled_at?formatWAT(gift.scheduled_at):"Not scheduled";
+  document.getElementById("giftTime").textContent=
+    gift?.scheduled_at?formatWAT(gift.scheduled_at,true):"Not scheduled";
+
+  const explanation=document.getElementById("giftExplanation");
+  if(gift&&String(gift.status).toLowerCase()==="delivered"){
+    explanation.textContent="Your gift has been marked as delivered. Thank you for participating!";
+  }else if(gift&&String(gift.status).toLowerCase()==="scheduled"){
+    explanation.textContent="Your gift is scheduled. Scheduled does not mean delivered; delivery will be confirmed separately.";
+  }else{
+    explanation.textContent="No gift assignment is currently available. Please check again later or contact support.";
   }
+}
+
+function showDashboard(){
+  screens.forEach(id=>document.getElementById(id).classList.add("hidden"));
+  document.getElementById("dashboardScreen").classList.remove("hidden");
+  showDashboardPage("homePage");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* DASHBOARD NAVIGATION */
+function showDashboardPage(pageId){
+  document.querySelectorAll(".dashboard-page").forEach(page=>{
+    page.classList.add("hidden");
+  });
+  document.getElementById(pageId).classList.remove("hidden");
+  document.getElementById(pageId).scrollIntoView({
+    behavior:"smooth",block:"start"
+  });
+
+  if(pageId==="quizPage"&&!quizLoaded){
+    loadQuiz();
+  }
+}
+
+document.querySelectorAll(".dash-button").forEach(button=>{
+  button.addEventListener("click",()=>{
+    showDashboardPage(button.dataset.page);
+  });
 });
+
+document.getElementById("logoutButton").onclick=()=>{
+  currentSavcCode="";
+  currentParticipant=null;
+  currentGift=null;
+  quizQuestions=[];
+  quizLoaded=false;
+  document.getElementById("quizArea").classList.add("hidden");
+  document.getElementById("quizResult").classList.add("hidden");
+  document.getElementById("quizMessage").classList.add("hidden");
+  showScreen("welcomeScreen");
+};
 
 /* QUIZ */
-
-const verifyForm = document.getElementById("verifyForm");
-const verifyButton = document.getElementById("verifyButton");
-const quizMessage = document.getElementById("quizMessage");
-const quizArea = document.getElementById("quizArea");
-const quizResult = document.getElementById("quizResult");
-const questionsContainer = document.getElementById("questionsContainer");
-const confirmationFields = document.getElementById("confirmationFields");
-const quizSubmitButton = document.getElementById("quizSubmitButton");
-
-let verifiedSavcCode = "";
-let quizQuestions = [];
-
-const confirmationKeys = [
+const confirmationKeys=[
   "phone_confirmed",
   "network_confirmed",
   "code_saved",
@@ -826,305 +856,178 @@ const confirmationKeys = [
   "rules_accepted"
 ];
 
-function showQuizMessage(text,isError=false) {
-  quizMessage.textContent = text;
-  quizMessage.classList.remove("hidden");
-  quizMessage.style.background =
-    isError ? "#fdecec" : "#eaf8ef";
-}
+async function loadQuiz(){
+  const message=document.getElementById("quizMessage");
+  showMessage(message,"Loading your quiz...");
 
-async function callQuizFunction(payload) {
-  const response = await fetch(
-    SUPABASE_URL + QUIZ_FUNCTION,
-    {
-      method:"POST",
-      headers:AUTH_HEADERS,
-      body:JSON.stringify(payload)
-    }
-  );
-
-  let result;
-
-  try {
-    result = await response.json();
-  } catch {
-    throw new Error("The quiz server returned an invalid response.");
-  }
-
-  if (!response.ok || result.success === false) {
-    throw new Error(
-      result.error ||
-      result.message ||
-      "The request could not be completed."
-    );
-  }
-
-  return result;
-}
-
-/* VERIFY SAVC FOR QUIZ */
-
-verifyForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-
-  const code = document.getElementById("savcInput")
-    .value.trim().toUpperCase();
-
-  if (!/^SAVC-2027-[A-F0-9]{32}$/.test(code)) {
-    showQuizMessage("Please enter a valid SAVC confirmation code.",true);
-    return;
-  }
-
-  verifyButton.disabled = true;
-  verifyButton.textContent = "Verifying...";
-
-  quizArea.classList.add("hidden");
-  quizResult.classList.add("hidden");
-
-  try {
-    const result = await callQuizFunction({
+  try{
+    const result=await postFunction(QUIZ_FUNCTION,{
       action:"verify_savc",
-      savc_code:code
+      savc_code:currentSavcCode
     });
 
-    if (!result.questions || result.questions.length !== 10) {
-      throw new Error("The quiz questions could not be loaded correctly.");
+    if(!Array.isArray(result.questions)||result.questions.length!==10){
+      throw new Error("Quiz questions could not be loaded correctly.");
     }
 
-    verifiedSavcCode = code;
-    quizQuestions = result.questions;
-
-    const participantName =
-      result.participant?.name ||
-      result.participant?.full_name ||
-      "Participant";
-
-    document.getElementById("participantGreeting").textContent =
-      "Welcome, " + participantName + "!";
-
-    renderConfirmations(result.confirmations || []);
+    quizQuestions=result.questions;
+    renderConfirmations(result.confirmations||[]);
     renderQuestions(quizQuestions);
+    quizLoaded=true;
+    document.getElementById("quizArea").classList.remove("hidden");
+    message.classList.add("hidden");
 
-    document.getElementById("quizStart").classList.add("hidden");
-    quizArea.classList.remove("hidden");
-    quizMessage.classList.add("hidden");
-
-    quizArea.scrollIntoView({behavior:"smooth"});
-
-  } catch(error) {
-    showQuizMessage(error.message,true);
-
-  } finally {
-    verifyButton.disabled = false;
-    verifyButton.textContent = "Verify My Code";
+  }catch(error){
+    showMessage(message,error.message,true);
   }
-});
+}
 
-/* CONFIRMATIONS */
+function renderConfirmations(fields){
+  const container=document.getElementById("confirmationFields");
+  container.innerHTML="";
 
-function renderConfirmations(fields) {
-  confirmationFields.innerHTML = "";
-
-  if (!Array.isArray(fields) || fields.length !== 6) {
+  if(!Array.isArray(fields)||fields.length!==6){
     throw new Error("The six confirmation statements could not be loaded.");
   }
 
-  fields.forEach((statement,index) => {
-    const label = document.createElement("label");
-    label.className = "confirmation-item";
+  fields.forEach((statement,index)=>{
+    const label=document.createElement("label");
+    label.className="confirmation-item";
 
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-    checkbox.name = confirmationKeys[index];
-    checkbox.required = true;
+    const checkbox=document.createElement("input");
+    checkbox.type="checkbox";
+    checkbox.name=confirmationKeys[index];
+    checkbox.required=true;
 
-    const text = document.createElement("span");
-    text.textContent = statement;
+    const text=document.createElement("span");
+    text.textContent=statement;
 
-    label.appendChild(checkbox);
-    label.appendChild(text);
-    confirmationFields.appendChild(label);
+    label.append(checkbox,text);
+    container.appendChild(label);
   });
 }
 
-/* QUESTIONS */
+function renderQuestions(questions){
+  const container=document.getElementById("questionsContainer");
+  container.innerHTML="";
 
-function renderQuestions(questions) {
-  questionsContainer.innerHTML = "";
+  questions.forEach((question,index)=>{
+    const box=document.createElement("div");
+    box.className="quiz-question";
 
-  questions.forEach((question,index) => {
-    const box = document.createElement("div");
-    box.className = "quiz-question";
+    const heading=document.createElement("h3");
+    heading.textContent="Question "+(index+1);
 
-    const heading = document.createElement("h3");
-    heading.textContent = `Question ${index + 1}`;
+    const prompt=document.createElement("p");
+    prompt.textContent=question.question;
 
-    const prompt = document.createElement("p");
-    prompt.textContent = question.question;
+    box.append(heading,prompt);
 
-    box.appendChild(heading);
-    box.appendChild(prompt);
-
-    if (!Array.isArray(question.options) ||
-        question.options.length < 2) {
-      throw new Error(`Question ${index + 1} has invalid options.`);
+    if(!Array.isArray(question.options)||question.options.length<2){
+      throw new Error("Question "+(index+1)+" has invalid options.");
     }
 
-    question.options.forEach((option,optionIndex) => {
-      const label = document.createElement("label");
-      label.className = "quiz-option";
+    question.options.forEach((option,optionIndex)=>{
+      const label=document.createElement("label");
+      label.className="quiz-option";
 
-      const radio = document.createElement("input");
-      radio.type = "radio";
-      radio.name = `question_${index}`;
-      radio.value = optionIndex;
-      radio.required = true;
+      const radio=document.createElement("input");
+      radio.type="radio";
+      radio.name="question_"+index;
+      radio.value=optionIndex;
+      radio.required=true;
 
-      const optionText = document.createElement("span");
+      const text=document.createElement("span");
+      text.textContent=typeof option==="string"
+        ?option
+        :(option.label??option.text??option.option??"");
 
-      optionText.textContent =
-        typeof option === "string"
-          ? option
-          : option.label ?? option.text ?? option.option ?? "";
-
-      label.appendChild(radio);
-      label.appendChild(optionText);
+      label.append(radio,text);
       box.appendChild(label);
     });
 
-    questionsContainer.appendChild(box);
+    container.appendChild(box);
   });
 }
 
-/* SUBMIT QUIZ */
-
-document.getElementById("quizForm")
-.addEventListener("submit", async (event) => {
+document.getElementById("quizForm").addEventListener("submit",async event=>{
   event.preventDefault();
 
-  if (!verifiedSavcCode || quizQuestions.length !== 10) {
-    showQuizMessage("Please verify your SAVC code first.",true);
+  if(!currentSavcCode||quizQuestions.length!==10){
+    showMessage(document.getElementById("quizMessage"),
+      "Please log in and load your quiz first.",true);
     return;
   }
 
-  const confirmations = {};
-
-  for (const key of confirmationKeys) {
-    const checkbox = confirmationFields.querySelector(
-      `input[name="${key}"]`
+  const confirmations={};
+  for(const key of confirmationKeys){
+    const checkbox=document.querySelector(
+      `#confirmationFields input[name="${key}"]`
     );
-
-    if (!checkbox || !checkbox.checked) {
-      showQuizMessage(
-        "Please confirm all six statements before submitting.",
-        true
-      );
-
+    if(!checkbox||!checkbox.checked){
+      showMessage(document.getElementById("quizMessage"),
+        "Please confirm all six statements.",true);
       checkbox?.focus();
       return;
     }
-
-    confirmations[key] = true;
+    confirmations[key]=true;
   }
 
-  const answers = [];
-
-  for (let index = 0; index < 10; index++) {
-    const selected = document.querySelector(
-      `input[name="question_${index}"]:checked`
+  const answers=[];
+  for(let i=0;i<10;i++){
+    const selected=document.querySelector(
+      `input[name="question_${i}"]:checked`
     );
-
-    if (!selected) {
-      showQuizMessage(
-        `Please answer question ${index + 1}.`,
-        true
-      );
-
-      document.querySelector(
-        `.quiz-question:nth-child(${index + 1})`
-      )?.scrollIntoView({
-        behavior:"smooth",
-        block:"center"
-      });
-
+    if(!selected){
+      showMessage(document.getElementById("quizMessage"),
+        "Please answer question "+(i+1)+".",true);
       return;
     }
-
     answers.push(Number(selected.value));
   }
 
-  quizSubmitButton.disabled = true;
-  quizSubmitButton.textContent = "Submitting...";
+  const button=document.getElementById("quizSubmitButton");
+  button.disabled=true;
+  button.textContent="Submitting...";
 
-  try {
-    const result = await callQuizFunction({
+  try{
+    const result=await postFunction(QUIZ_FUNCTION,{
       action:"submit_quiz",
-      savc_code:verifiedSavcCode,
+      savc_code:currentSavcCode,
       confirmations,
       answers
     });
 
-    quizArea.classList.add("hidden");
-    quizResult.classList.remove("hidden");
-    quizResult.innerHTML = "";
+    const output=document.getElementById("quizResult");
+    output.innerHTML="";
 
-    const score = Number(result.score);
-    const passed = result.passed === true;
+    const heading=document.createElement("h2");
+    heading.textContent=result.passed===true?"🎉 Quiz Passed!":"Quiz Completed";
 
-    const heading = document.createElement("h2");
-    heading.textContent = passed
-      ? "🎉 Quiz Passed!"
-      : "Quiz Completed";
+    const score=document.createElement("p");
+    score.textContent="Your score: "+Number(result.score)+"/10";
 
-    const scoreText = document.createElement("p");
-    scoreText.textContent = `Your score: ${score}/10`;
+    const note=document.createElement("p");
+    note.textContent=result.message||
+      "Your quiz result has been recorded.";
 
-    const messageText = document.createElement("p");
-    messageText.textContent =
-      result.message ||
-      (passed
-        ? "You have passed the appreciation quiz."
-        : "You did not reach the required pass mark.");
+    output.append(heading,score,note);
+    output.classList.remove("hidden");
+    output.scrollIntoView({behavior:"smooth"});
 
-    quizResult.appendChild(heading);
-    quizResult.appendChild(scoreText);
-    quizResult.appendChild(messageText);
+    // Refresh the gift status after quiz submission.
+    const refreshed=await postFunction(GIFT_STATUS_FUNCTION,{
+      savc_code:currentSavcCode
+    });
+    currentParticipant=refreshed.participant||currentParticipant;
+    currentGift=refreshed.gift||currentGift;
+    renderDashboard();
 
-    if (result.gift_assigned && result.gift) {
-      const giftHeading = document.createElement("p");
-      giftHeading.textContent = "Your gift has been scheduled.";
-
-      const giftText = document.createElement("p");
-      giftText.textContent =
-        "Gift: " + (result.gift.amount || "2GB");
-
-      const timeText = document.createElement("p");
-      timeText.textContent =
-        "Scheduled time: " +
-        (result.gift.scheduled_at
-          ? formatWAT(result.gift.scheduled_at,true)
-          : "To be confirmed");
-
-      quizResult.appendChild(giftHeading);
-      quizResult.appendChild(giftText);
-      quizResult.appendChild(timeText);
-
-    } else if (passed) {
-      const note = document.createElement("p");
-      note.textContent =
-        "Your quiz result has been recorded. Passing the quiz does not itself confirm gift approval or delivery.";
-
-      quizResult.appendChild(note);
-    }
-
-    quizResult.scrollIntoView({behavior:"smooth"});
-
-  } catch(error) {
-    showQuizMessage(error.message,true);
-
-  } finally {
-    quizSubmitButton.disabled = false;
-    quizSubmitButton.textContent = "Submit My Quiz";
+  }catch(error){
+    showMessage(document.getElementById("quizMessage"),error.message,true);
+  }finally{
+    button.disabled=false;
+    button.textContent="Submit My Quiz";
   }
 });
 </script>
